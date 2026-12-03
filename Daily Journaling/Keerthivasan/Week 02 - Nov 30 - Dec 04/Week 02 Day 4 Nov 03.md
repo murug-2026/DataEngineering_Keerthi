@@ -58,7 +58,7 @@ Suppose you have the following data:
 | **Empty cell**                            | Ignored (not treated as 0)          | Ignored | Ignored |
 | **Text** (including "123" stored as text) | Ignored                             | Ignored | Counted |
 | **TRUE/FALSE**                            | Ignored                             | Ignored | Counted |
-| **Error** (`#N/A`, `#DIV/0!`)             | **Whole result becomes that error** | Ignored | Counted |
+| **Error** (`#N/A`, `#DIV/0!`)             | Whole result becomes that error     | Ignored | Counted |
 | **Zero**                                  | Used (it's a number)                | Counted | Counted |
 
 
