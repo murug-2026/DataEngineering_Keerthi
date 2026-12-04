@@ -75,4 +75,4 @@ The result is silent errors: the sheet still produces a number, but it's wrong, 
 - **Spotting trends and outliers:** sorted data makes unusual values, duplicates and gaps stand out.
 - **Faster decision-making:** managers can answer "Which customers are overdue?" or "What sold best last quarter?" in seconds.
 - **Cleaner presentations:** combine filters, sorting and frozen headers to produce readable, interactive reports for stakeholders.
-- **Data quality checks:** filtering for blanks or errors helps find and fix problems before reporting.
+- **Data quality checks:** filtering for blanks or errors helps find and fix problems before reporting. 
