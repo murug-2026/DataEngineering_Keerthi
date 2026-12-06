@@ -1,121 +1,96 @@
-# Day 4 -- Monitoring & Alerting
+# Day 4 — Loading and Output Management
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Monitoring & Alerting concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+- Choose a clear destination for a final Power Query output in Excel.
+- Distinguish loaded output tables from intermediate queries.
+- Apply clear names and basic organization to the workbook.
+- Verify that the output schema and content meet documented requirements.
 
-## Conceptual Understanding (3 hours)
+## Conceptual Understanding (2 hours)
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+Use the validated query and output specification from Day 3.
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+### 1. Loading the result
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+- **Question:** What does loading mean in this Excel project?
+  - **Follow-up:** Where should a user find the final prepared dataset?
+- **Question:** Why might intermediate queries remain connection-only?
+  - **Follow-up:** How can limiting visible tables make the workbook easier to use?
+- **Question:** What factors affect the load destination?
+  - **Follow-up:** Should the result appear in a new worksheet, an existing worksheet, or only as a connection?
+- **Question:** What output naming makes a workbook understandable?
+  - **Follow-up:** How should query, worksheet, and table names communicate purpose and grain?
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+### 2. Output contract
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+- **Question:** What is an output schema?
+  - **Follow-up:** Which required columns, names, order, and types should be present?
+- **Question:** What makes an output ready for Excel reporting?
+  - **Follow-up:** Are headers unique, values typed correctly, and records at the intended grain?
+- **Question:** Why should the output not contain unexplained helper fields?
+  - **Follow-up:** What should happen if a technical field is useful for validation but not reporting?
 
----
+### 3. Reporting handoff
+
+- **Question:** What information does a report user need with the loaded table?
+  - **Follow-up:** Which refresh instructions, field definitions, and limitations should be visible?
+- **Question:** How is a clean output different from a finished dashboard?
+  - **Follow-up:** Why is this project focused on pipeline output rather than a new visualization solution?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Load the prepared output
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Review the output requirements and mark which queries are final versus intermediate.
+2. Set appropriate load options: make the final prepared dataset an Excel table and avoid unnecessary worksheet loads for intermediates.
+3. Use meaningful query, table, and worksheet names; add a short note describing output grain.
+4. Check loaded column names, data types, row count, date range, and relevant totals against the validation log.
+5. Confirm the workbook contains the source/transform queries needed for refresh but exposes only the intended reporting output.
+6. Add a brief user note explaining where the output is and how its fields should be interpreted.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+An organized workbook with the final prepared table, appropriate intermediate load settings, and a user-facing output note.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Can a new user identify the final output without help?
+- [ ] Does the loaded table match the required schema and grain?
+- [ ] Which queries are not loaded to a worksheet but remain necessary for refresh?
+- [ ] What additional information does a report consumer need?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Update the output specification with destination, table name, fields, grain, and how the output supports Excel reporting.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained load destination and intermediate query choices.
+- [ ] Defined the output schema and grain.
+- [ ] Distinguished a prepared dataset from a finished dashboard.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Loaded the final output as an Excel table.
+- [ ] Set suitable load behavior for intermediate queries.
+- [ ] Verified the loaded schema and results against the validation log.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Wrote a clear user note and updated the output specification.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Microsoft Learn: Power Query documentation](https://learn.microsoft.com/en-us/power-query/)
+- Review Close & Load and query load settings for the installed Excel version.
 
 ## Next Steps
 
-Tomorrow (Day 5): Documentation
+Tomorrow, run the complete workflow from source to output, test refresh behavior, and finish the project documentation.

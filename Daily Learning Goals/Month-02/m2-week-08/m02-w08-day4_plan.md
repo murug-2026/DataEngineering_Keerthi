@@ -1,121 +1,104 @@
-# Day 4 -- Performance & Query Folding
+# Day 4 — Dashboard Design and Storytelling
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Performance & Query Folding concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Design a dashboard around its audience, business question, and intended decision.
+- Select PivotCharts that fit the required comparison or trend.
+- Build an executive Excel dashboard from checked Week 8 analyses.
+- Test usability, slicers, labels, and consistency with the requirements.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up using the dashboard specification.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Dashboard purpose and audience
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What business problem is the dashboard solving?
+  - **Follow-up:** What should the intended user be able to understand or decide after viewing it?
+- **Question:** How might an executive's needs differ from a regional or sales manager's needs?
+  - **Follow-up:** Which information belongs on the main view, and which belongs in supporting detail?
+- **Question:** What does it mean for a dashboard to tell a story?
+  - **Follow-up:** Can the reader move from the overall performance to a useful breakdown or trend?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Choosing visuals and organizing information
 
----
+- **Question:** Which KPIs should appear first, and why?
+  - **Follow-up:** Which supporting visual helps explain each KPI?
+- **Question:** When should you use a bar/column chart, a line chart, or a PivotTable?
+  - **Follow-up:** Which choice would make the intended comparison easiest to read?
+- **Question:** How do layout, alignment, white space, and consistent number formats affect readability?
+  - **Follow-up:** What signs show that the dashboard is overcrowded?
+- **Question:** How should slicers support exploration without confusing users?
+  - **Follow-up:** How can a user tell what filters are active and how to clear them?
+
+### 3. Dashboard quality
+
+- **Question:** How can a chart or KPI appear polished but still misrepresent the data?
+  - **Follow-up:** What checks ensure it agrees with the requirements and analysis?
+- **Question:** What information should be visible about period, units, and assumptions?
+  - **Follow-up:** Where can it be placed without competing with the main message?
+- **Question:** What would a first-time user need to understand the dashboard without the creator present?
+  - **Follow-up:** Which labels, titles, or instructions are missing?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Build the executive Excel dashboard
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Review the Day 1 requirements and Day 3 findings before selecting visuals.
+2. Create a `Dashboard` worksheet with the project title, intended audience, reporting period, and a concise business objective.
+3. Place a focused KPI section near the top using approved definitions.
+4. Add a regional or product comparison PivotChart and a monthly trend PivotChart.
+5. Add slicers that support the requirements and connect them to the intended PivotTables and PivotCharts.
+6. Place detailed supporting PivotTables on a separate worksheet.
+7. Use consistent labels, number formats, alignment, and a restrained color palette.
+8. Test the dashboard against at least three user questions from the requirements matrix, including one slicer interaction.
+9. Ask a learner who did not build it to identify the reporting period, main result, and one supporting detail without coaching.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+An executive Excel dashboard that answers the agreed questions, with supporting analysis in the same workbook and a record of dashboard tests.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Can the intended user find the main result and its context quickly?
+- [ ] Does every KPI and visual map to a requirement?
+- [ ] Which visual or control did you remove or simplify, and why?
+- [ ] What changed when you tested the dashboard with a new user?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Create a short dashboard design note listing the audience, intended decision, KPI placement, chart choices, slicer behavior, and usability test results.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Defined the audience and decision the dashboard supports.
+- [ ] Matched visual choices to the questions and data.
+- [ ] Explained how layout and filter visibility affect usability.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Built the executive dashboard using checked Week 8 analyses.
+- [ ] Connected and tested required slicers.
+- [ ] Checked the visuals against the requirements matrix.
+- [ ] Completed a first-time-user test and recorded its result.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Documented design decisions and usability test results.
+
+## Reference Resources
+
+- [Week 7 — Dashboard Design Principles](../m2-week-07/m02-w07-day5_plan.md)
+- [Microsoft Support: Use slicers to filter data](https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d)
+- [Microsoft Support: Excel help and learning](https://support.microsoft.com/en-us/excel)
 
 ## Next Steps
 
-Tomorrow (Day 5): Advanced Scenarios
+Tomorrow, complete the project documentation, quality checks, executive summary, and presentation.

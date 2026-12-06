@@ -1,121 +1,105 @@
-# Day 2 -- Basic Transformations & M Language
+# Day 2 — Grouping, Aggregation, and Filtering
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Basic Transformations & M Language concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Choose a suitable PivotTable aggregation for a business question.
+- Group date values into months and quarters.
+- Sort and filter PivotTable labels and values.
+- Explain how grouping and filtering affect what a report shows.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up using a PivotTable example.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Aggregation choices
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What question does Sum answer? What questions do Count and Average answer?
+  - **Follow-up:** When could Count be more useful than Sum?
+- **Question:** How can an average conceal differences between groups?
+  - **Follow-up:** What source rows or additional summary would help you understand an unexpected average?
+- **Question:** Why should you confirm the Value Field Setting rather than assume Excel chose the right calculation?
+  - **Follow-up:** What might make Excel default to Count instead of Sum?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Grouping and roll-up
 
----
+- **Question:** What does grouping dates by month or quarter change?
+  - **Follow-up:** What detail is hidden when individual dates are rolled into a month?
+- **Question:** How do grouping and filtering differ?
+  - **Follow-up:** Does grouping combine categories, or does it remove categories from view?
+- **Question:** What makes a date field eligible for date grouping?
+  - **Follow-up:** What should you inspect if Excel will not group the dates?
+
+### 3. Filtering and business interpretation
+
+- **Question:** How is a report filter different from a label or value filter?
+  - **Follow-up:** Which would you use to show one region? Which to show products above a sales threshold?
+- **Question:** What can a filtered PivotTable reveal?
+  - **Follow-up:** How could a filter hide an important comparison or create a misleading impression?
+- **Question:** Why should the report make its active filters visible?
+  - **Follow-up:** What should a reader check before comparing two filtered results?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise 1: Compare aggregations
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. On a copy of the regional PivotTable, summarize `Sales` by Sum and then Average.
+2. Add a count of `Order ID`.
+3. Use the Values field menu or right-click a value and open **Summarize Values By** / **Value Field Settings** to choose Sum, Count, or Average.
+4. Read the resulting values aloud as complete statements, including the group and measure.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Exercise 2: Group dates and filter results
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+1. Create a PivotTable with `Order Date` in Rows and `Sales` in Values.
+2. Right-click a date label, choose **Group**, then select Months and (when applicable) Years so the same month in different years is not combined.
+3. Create or extend a time summary by calendar quarter.
+4. Use a report filter to show one region.
+5. Sort products by total sales and apply a value filter for the business question supplied by the instructor.
+6. Clear all filters and compare the unfiltered grand total with the source total.
 
----
+### Expected Output
 
-## Reflection (1 hour)
+A PivotTable analysis sheet with regional, product, and monthly/quarterly views; clearly documented aggregation settings and filters.
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+## Reflection & Consolidation (1 hour)
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Reflection Questions
 
----
+- [ ] Which aggregation answered each question, and why?
+- [ ] What detail was hidden when you grouped dates?
+- [ ] How did sorting differ from filtering in your analysis?
+- [ ] How did you make the active filter clear to a report reader?
+
+### Documentation Task
+
+Record one grouping choice, one aggregation choice, one filter, and the business question each supports.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Distinguished Sum, Count, and Average.
+- [ ] Explained grouping versus filtering.
+- [ ] Distinguished report, label, and value filters.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Changed and verified Value Field Settings.
+- [ ] Grouped date values into months and quarters.
+- [ ] Sorted and filtered a report, then cleared filters and rechecked the total.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Documented the effect of at least one grouping and filter.
+
+## Reference Resources
+
+- [Microsoft Support: Create a PivotTable to analyze worksheet data](https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576)
+- [Microsoft Support: Excel help and learning](https://support.microsoft.com/en-us/excel)
+- Search Microsoft Excel Help for `Group or ungroup data in a PivotTable`, `Filter data in a PivotTable`, and `Summarize values in a PivotTable`.
 
 ## Next Steps
 
-Tomorrow (Day 3): Column Operations
+Tomorrow, add user-controlled slicers and one straightforward calculated field to a PivotTable report.

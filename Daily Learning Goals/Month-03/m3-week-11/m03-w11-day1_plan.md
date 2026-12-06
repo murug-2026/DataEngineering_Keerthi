@@ -1,121 +1,103 @@
-# Day 1 -- Transformation Logic
+# Day 1 — Merge Queries and Dataset Relationships
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Transformation Logic concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain how Merge Queries matches rows from two tables using key columns.
+- Select an appropriate join kind for a stated question.
+- Recognize risks caused by unmatched, duplicate, or incompatible keys.
+- Validate the result and explain how Merge Queries differs from Merge Columns.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Use a small customer table and an order or transaction table.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Keys and matching
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What is a join key?
+  - **Follow-up:** Which field could connect an order to a customer, and what makes it suitable?
+- **Question:** Why must key columns have compatible types and values?
+  - **Follow-up:** How can extra spaces, different capitalization, or text-versus-number types prevent matches?
+- **Question:** What does one-to-many mean in a customer-to-orders relationship?
+  - **Follow-up:** How might the number of rows change when a customer has several orders?
+- **Question:** What happens if a key is duplicated in the lookup table?
+  - **Follow-up:** Why can the merged result contain more rows than expected?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Join kinds
 
----
+- **Question:** What rows does a Left Outer join retain?
+  - **Follow-up:** When is it useful to keep every order even when a customer record is missing?
+- **Question:** How does an Inner join differ from a Left Outer join?
+  - **Follow-up:** Which records may be excluded by an Inner join?
+- **Question:** At a high level, what do Right Outer and Full Outer joins retain?
+  - **Follow-up:** When could unmatched records on either side need investigation?
+- **Question:** How do you choose a join kind from a business question?
+  - **Follow-up:** Which table's rows must remain in the output?
+
+### 3. Expanding and validating
+
+- **Question:** What does expanding a merged table column do?
+  - **Follow-up:** Why should you choose only the needed fields and avoid duplicate or confusing names?
+- **Question:** How can you check whether the merge worked?
+  - **Follow-up:** Which row count, match count, nulls, and sample keys should be inspected?
+- **Question:** How is Merge Queries different from Merge Columns?
+  - **Follow-up:** Which combines related records, and which joins text values within one row?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Add customer attributes to transactions
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Inspect both practice tables and note each table's row grain, key field, key type, and row count.
+2. Check for blank or duplicate customer keys and sample the order/customer identifiers for consistent formatting.
+3. Use **Merge Queries** to match the transaction table to the customer table using the agreed customer key.
+4. Choose a join kind based on whether all transactions must remain; explain the choice.
+5. Expand only the requested customer attributes.
+6. Compare the output row count with the transaction input, inspect unmatched keys, and test several known customer/order pairs.
+7. If the count unexpectedly increases, investigate duplicate lookup keys before accepting the result.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A merged query with the intended transaction grain preserved, plus key checks and documented unmatched records.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Which table's records did your join kind preserve?
+- [ ] Were there unmatched keys, and what might explain them?
+- [ ] Did the output row count change? Was that expected?
+- [ ] What would make the merge unsafe to use?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Document both source tables, join key, join kind, expanded columns, expected grain, row-count check, and exceptions.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained keys and relationship cardinality.
+- [ ] Distinguished common join kinds using the table to preserve.
+- [ ] Distinguished Merge Queries from Merge Columns.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Inspected and matched the source key fields.
+- [ ] Merged the tables and expanded only required fields.
+- [ ] Checked output rows, unmatched keys, and duplicate-key risk.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Documented the join rule and validation.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Microsoft Learn: Power Query documentation](https://learn.microsoft.com/en-us/power-query/)
+- In Microsoft's documentation, review the Merge Queries and join-kind guidance; verify the equivalent steps in your Excel version.
 
 ## Next Steps
 
-Tomorrow (Day 2): Business Logic
+Tomorrow, append rows from compatible tables and compare that operation with today's merge.

@@ -1,121 +1,101 @@
-# Day 5 -- Version Control & Change
+# Day 5 — Query Dependencies and Refresh Management
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Version Control & Change concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain how source, staging, transformation, and output queries depend on one another.
+- Read a query dependency view and draw a simple dependency diagram.
+- Choose appropriate load settings for final and intermediate queries.
+- Refresh the workflow and validate its outputs and failure assumptions.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Review the queries built throughout Week 11.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Query dependencies
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What does a query dependency represent?
+  - **Follow-up:** Which queries provide inputs to a final output query?
+- **Question:** Why separate source/staging work from a final output?
+  - **Follow-up:** How can a clear sequence make troubleshooting easier?
+- **Question:** What does a reference to another query provide?
+  - **Follow-up:** How can reusing a cleaned query avoid repeating logic?
+- **Question:** How can a source change affect downstream queries?
+  - **Follow-up:** What happens if a required column is renamed or removed?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Loading and refresh
 
----
+- **Question:** Why might an intermediate query use connection-only rather than load to a worksheet?
+  - **Follow-up:** Which query results should be visible to the workbook user?
+- **Question:** What does Refresh All do?
+  - **Follow-up:** What source paths, access, and file schemas must be available?
+- **Question:** How can a learner test the refresh without risking original data?
+  - **Follow-up:** Which controlled copy or test file can reveal whether the workflow adapts as expected?
+- **Question:** What checks establish that refresh succeeded correctly?
+  - **Follow-up:** How can row counts, totals, dates, and errors reveal a problem?
+
+### 3. Troubleshooting and communication
+
+- **Question:** How can the dependency view help locate a failure?
+  - **Follow-up:** Which upstream query should be checked first?
+- **Question:** What should refresh instructions include?
+  - **Follow-up:** Who owns the source, where is it, and what should the user do if a refresh fails?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Map and refresh a multi-query workflow
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Open the Query Dependencies view and identify source, intermediate, and final output queries.
+2. Draw the dependencies with arrows from input to dependent query; label the purpose of each query.
+3. Set intermediate queries to connection-only where appropriate and keep the required final output available to the user.
+4. Refresh all queries from the controlled practice sources.
+5. Validate the final table's expected columns, row count, date range, and key totals; check query errors.
+6. In a separate test copy, make one controlled source change and refresh to identify which dependency fails or adapts.
+7. Restore the test copy and write a short troubleshooting sequence starting at the earliest failing query.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A query dependency diagram, appropriately loaded final output, successful refresh evidence, and concise refresh instructions.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Which query is the first source in the dependency chain?
+- [ ] What downstream result depends on the changed test source?
+- [ ] Which checks provide evidence beyond a “refresh completed” message?
+- [ ] What should a user do first if the refresh fails?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Complete the multi-source project notes with the dependency diagram, load choices, refresh steps, validation, and known failure conditions.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained query dependencies and the role of intermediate queries.
+- [ ] Explained connection-only versus loaded outputs.
+- [ ] Identified source and schema assumptions behind refresh.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Created a dependency diagram.
+- [ ] Refreshed the complete workflow and checked the final output.
+- [ ] Tested a controlled source change in a separate copy.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Wrote refresh and troubleshooting instructions.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Microsoft Learn: Power Query documentation](https://learn.microsoft.com/en-us/power-query/)
+- In Microsoft's documentation, review query dependencies, query load settings, and refreshing queries in Excel.
 
 ## Next Steps
 
-Tomorrow (Day 12): ETL Workflows
+Week 12 combines requirements, source ingestion, transformation, loading, validation, and documentation into one low-code ETL project.

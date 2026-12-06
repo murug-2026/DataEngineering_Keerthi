@@ -1,121 +1,99 @@
-# Day 2 -- Business Logic & Calculations
+# Day 2 — Append Queries and Combining Tables
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Business Logic & Calculations concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain how Append Queries stacks rows from two or more tables.
+- Distinguish Append from Merge using the intended shape of the result.
+- Recognize how column names and schema differences affect an append.
+- Validate source and output row counts and investigate missing values.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Use two or three monthly sales tables with similar fields.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Append purpose
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What does Append Queries do?
+  - **Follow-up:** How is stacking January and February sales rows different from adding customer attributes to each order?
+- **Question:** What is the difference between Append and Merge?
+  - **Follow-up:** Which operation adds rows and which matches columns from related tables?
+- **Question:** When should tables be appended?
+  - **Follow-up:** What business meaning and row grain should be consistent across the sources?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Schema alignment
 
----
+- **Question:** How does Power Query match columns during an append?
+  - **Follow-up:** Why should field names and types be consistent across months?
+- **Question:** What happens if one table has a missing or extra column?
+  - **Follow-up:** Why might nulls appear or a new column be introduced?
+- **Question:** How can inconsistent field names create misleading output?
+  - **Follow-up:** How would you identify that `OrderDate` and `Order Date` represent the same field?
+
+### 3. Validation
+
+- **Question:** What row-count check should follow an append?
+  - **Follow-up:** How can the expected total be calculated from input counts?
+- **Question:** Why should source-period labels be retained where needed?
+  - **Follow-up:** How could a month/source column help trace an unexpected record?
+- **Question:** What is evidence that the appended table is fit for use?
+  - **Follow-up:** Which fields, types, dates, and totals should be sampled?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Combine monthly sales tables
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Inspect two monthly practice tables and record their row counts, headers, data types, and date coverage.
+2. Normalize only clearly equivalent column names and types, recording each change.
+3. Use **Append Queries as New** to stack the monthly data.
+4. If a third month has an intentionally different schema, note the effect before deciding whether it belongs in this append.
+5. Verify the total row count equals the sum of input row counts, accounting for any explicitly filtered rows.
+6. Check date coverage, unexpected nulls, category values, and representative records from each month.
+7. Compare a basic total from the combined table with the sum of the monthly totals.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A combined monthly table, a source/schema comparison, and row-count and total validation.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] What was the clearest difference between Append and Merge?
+- [ ] Did schema differences cause nulls or extra columns?
+- [ ] Did the expected row count match the output?
+- [ ] What should be standardized before adding next month's file?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Record source tables, field-name changes, append method, row-count check, total check, and schema exceptions.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained when to append tables.
+- [ ] Distinguished Append from Merge.
+- [ ] Explained the effects of mismatched column names or types.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Appended monthly tables into a new query.
+- [ ] Compared schemas and date coverage.
+- [ ] Validated row counts and a relevant total.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Documented schema differences and checks.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Microsoft Learn: Power Query documentation](https://learn.microsoft.com/en-us/power-query/)
+- In Microsoft's documentation, review Append Queries and the option for appending two or more tables.
 
 ## Next Steps
 
-Tomorrow (Day 3): Data Cleansing
+Tomorrow, use Group By to summarize records and conditional columns to classify them using explicit rules.

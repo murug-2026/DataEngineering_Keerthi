@@ -1,121 +1,98 @@
-# Day 5 -- Documentation & Runbooks
+# Day 5 — Pipeline Refresh, Testing, and Documentation
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Documentation & Runbooks concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+- Run a complete refresh from approved sources to the final Excel output.
+- Execute documented functional and data-quality tests.
+- Explain the pipeline stages, dependencies, assumptions, and limitations.
+- Present the project clearly and identify one appropriate next improvement.
 
-## Conceptual Understanding (3 hours)
+## Conceptual Understanding (2 hours)
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+Review the requirements, source inventory, dependency diagram, and validation log.
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+### 1. End-to-end testing
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+- **Question:** What should an end-to-end test prove?
+  - **Follow-up:** Which source-to-output path should be exercised?
+- **Question:** How is a refresh test different from a one-time preview check?
+  - **Follow-up:** What new valid record or file can confirm repeatability?
+- **Question:** Which checks should be run after every refresh?
+  - **Follow-up:** Which schema, row-count, key, date, and total checks are appropriate?
+- **Question:** How should a controlled failure test be performed safely?
+  - **Follow-up:** Why run missing-file or changed-header tests in a separate copy?
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+### 2. Documentation and handoff
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+- **Question:** What should pipeline documentation explain?
+  - **Follow-up:** How can a reader find the input, transformations, output, and refresh steps?
+- **Question:** Why record assumptions and limitations?
+  - **Follow-up:** What could a stakeholder incorrectly conclude if a limitation is hidden?
+- **Question:** What belongs in concise refresh instructions?
+  - **Follow-up:** Which access, file placement, refresh action, expected result, and error response should be stated?
 
----
+### 3. Review and improvement
+
+- **Question:** How can you explain each pipeline stage to a non-technical user?
+  - **Follow-up:** What business purpose does each stage serve?
+- **Question:** Which improvement is justified by test evidence?
+  - **Follow-up:** Is it within this course's scope, or should it be a future learning item?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Test and hand off the pipeline
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Save a clean project copy and confirm that all approved source files are available at documented locations.
+2. Run **Refresh All** and note completion status, duration if available, and errors.
+3. Execute acceptance checks: schema, row count, critical nulls, duplicate keys, date range, and relevant totals.
+4. In a separate test copy, add one valid practice record or file and test whether the output updates; remove the test copy after recording results.
+5. If practical, test a missing or renamed input only in a separate disposable copy and record the error and recovery step.
+6. Complete the source inventory, architecture/dependency diagram, transformation and validation logs, output description, refresh instructions, and known limitations.
+7. Prepare a three-minute walkthrough explaining the user's need, pipeline stages, validation evidence, and one improvement.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A tested Power Query workbook and a handoff pack containing requirements, source inventory, diagrams, logs, refresh instructions, and limitations.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Did every acceptance check pass? If not, what remains unresolved?
+- [ ] What evidence shows that refresh updated the intended output?
+- [ ] Which pipeline stage was hardest to explain or troubleshoot?
+- [ ] What improvement would you prioritize, and what evidence supports it?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Complete a project retrospective: what worked, what remains uncertain, and one next step that stays within the learner's progression.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained end-to-end testing and refresh repeatability.
+- [ ] Explained why assumptions and limitations must be disclosed.
+- [ ] Described each pipeline stage in business terms.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Refreshed the complete workflow from approved sources.
+- [ ] Ran and recorded acceptance checks.
+- [ ] Tested a controlled source change in a separate copy.
+- [ ] Completed the project handoff materials.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Presented the project and completed the retrospective.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Microsoft Learn: Power Query documentation](https://learn.microsoft.com/en-us/power-query/)
+- Revisit the project requirements and refresh guidance for the installed Excel version.
 
 ## Next Steps
 
-Tomorrow (Day 13): Database
+Keep the Week 12 project, test evidence, and documentation in your learning portfolio as Month 4 builds on this foundation.

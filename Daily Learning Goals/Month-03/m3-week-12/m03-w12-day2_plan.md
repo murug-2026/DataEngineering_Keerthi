@@ -1,121 +1,97 @@
-# Day 2 -- Error Handling & Retry
+# Day 2 — Data Extraction and Ingestion
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Error Handling & Retry concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+- Connect Power Query to approved Excel and CSV practice sources.
+- Record the source, selected sheet/table, fields, and expected data grain.
+- Inspect imported data before applying transformations.
+- Explain the difference between a source connection and an ingested query preview.
 
-## Conceptual Understanding (3 hours)
+## Conceptual Understanding (2 hours)
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+Use only files listed in the Day 1 source inventory.
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+### 1. Extraction and ingestion
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+- **Question:** What is extraction in this project?
+  - **Follow-up:** Which files are approved inputs, and who owns them?
+- **Question:** What does ingestion mean in a low-code Power Query workflow?
+  - **Follow-up:** How does selecting a worksheet, Excel table, or CSV create a queryable input?
+- **Question:** How does connecting to a source differ from transforming it?
+  - **Follow-up:** Why inspect the input before cleanup?
+- **Question:** What source details make ingestion repeatable?
+  - **Follow-up:** What path, file name, table name, and access assumptions should be recorded?
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+### 2. Inspecting the input
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+- **Question:** What should be checked immediately after importing?
+  - **Follow-up:** How can headers, sample values, data types, row counts, and date ranges reveal problems?
+- **Question:** Why confirm the source grain before joining or appending it?
+  - **Follow-up:** How could mistaking one row per order line for one row per order inflate results?
+- **Question:** What should happen if a file is missing or has a different schema?
+  - **Follow-up:** Why report the issue rather than silently substitute another file?
 
----
+### 3. Source safety
+
+- **Question:** Why preserve source files unchanged?
+  - **Follow-up:** How does this support repeatability and troubleshooting?
+- **Question:** What additional controls are needed for a database source?
+  - **Follow-up:** Why use only a supplied, read-only training connection?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Ingest the project sources
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Confirm each file is listed in the Day 1 inventory and is a non-sensitive training copy.
+2. Import the approved Excel tables and CSV files using **Get Data**.
+3. Rename each query with a clear source-oriented name; do not begin substantive cleaning yet.
+4. Inspect the selected sheet/table and record headers, types, sample values, row count, and date range.
+5. Compare the imported structure with requirements and identify missing or unexpected fields.
+6. Use a database source only if a prepared, read-only training connection is explicitly supplied; otherwise document it as outside the project's inputs.
+7. Keep original input files unchanged and store test copies separately.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+Named source queries, an updated source inventory, and an ingestion note listing discrepancies or access assumptions.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Which source fields are essential for the final output?
+- [ ] Did the imported grain match your Day 1 requirement?
+- [ ] What discrepancy should be resolved before transformation?
+- [ ] Why is a read-only training source preferable for practice?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Update the architecture with actual source/query names and record input row counts and schema observations.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained extraction and ingestion in the Power Query workflow.
+- [ ] Distinguished importing from transforming.
+- [ ] Explained source safety and database access boundaries.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Imported the approved source files.
+- [ ] Named and inspected each source query.
+- [ ] Recorded schemas, grain, row counts, and date range.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Updated the source inventory and architecture.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Microsoft Learn: Power Query documentation](https://learn.microsoft.com/en-us/power-query/)
+- Use the source inventory and connector guidance relevant to the supplied Excel/CSV files.
 
 ## Next Steps
 
-Tomorrow (Day 3): Scheduling
+Tomorrow, apply only the required cleaning and transformations, then validate them against project rules.

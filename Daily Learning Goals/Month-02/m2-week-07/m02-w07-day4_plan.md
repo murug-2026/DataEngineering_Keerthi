@@ -1,121 +1,100 @@
-# Day 4 -- Filtering, Sorting & Building
+# Day 4 — PivotCharts and Reporting Principles
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Filtering, Sorting & Building concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain how a PivotChart relates to its PivotTable.
+- Select a chart type that fits a comparison or time-trend question.
+- Build and format PivotCharts with clear titles, labels, and units.
+- Test that chart values and interactions agree with the underlying PivotTable.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up using the charts in the exercise.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Choosing a visual for the question
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What is the question a chart should help the reader answer?
+  - **Follow-up:** What measure, category, and period must be visible to answer it?
+- **Question:** When is a bar or column chart useful for comparing regions or products?
+  - **Follow-up:** How many categories can a reader compare comfortably?
+- **Question:** When is a line chart more appropriate?
+  - **Follow-up:** Why is connecting time periods with a line useful for trends but potentially confusing for unrelated categories?
+- **Question:** When can a pie chart make comparison difficult?
+  - **Follow-up:** What would you use instead when there are many categories or similar values?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. PivotCharts and accuracy
 
----
+- **Question:** What makes a PivotChart different from a regular chart?
+  - **Follow-up:** Which parts of the PivotTable can control the chart?
+- **Question:** How should a PivotChart respond when its PivotTable is filtered or a slicer is selected?
+  - **Follow-up:** What should you test if the visual does not change as expected?
+- **Question:** How can a title, axis, label, or missing unit mislead a reader?
+  - **Follow-up:** What minimum context should appear with a sales chart?
+- **Question:** How can a chart look persuasive but still be inaccurate?
+  - **Follow-up:** How would you verify its values and filter state?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise 1: Build a small chart portfolio
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Select the regional PivotTable and choose **Insert > PivotChart** (or the PivotTable Analyze PivotChart command) to create a bar or column chart.
+2. Create a second comparison PivotChart for product sales.
+3. Create a line PivotChart for monthly sales, using the grouped date PivotTable.
+4. Give each chart a question-focused title and label units where needed.
+5. Sort category summaries where it makes comparisons easier; avoid adding every category if the chart becomes crowded.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Exercise 2: Test and improve
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+1. Use the Region and Product slicers from Day 3 and confirm each linked chart responds as expected.
+2. Compare the chart's displayed values with its PivotTable.
+3. Check that the time axis is in chronological order and that totals and labels are correct.
+4. Remove unnecessary decoration or repeated labels; retain the context needed to interpret the visual.
+5. Write one sentence explaining what each chart shows and one sentence describing what it does not establish.
 
----
+### Expected Output
 
-## Reflection (1 hour)
+Three readable PivotCharts for regional comparison, product comparison, and monthly trend, checked against their PivotTables.
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+## Reflection & Consolidation (1 hour)
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Reflection Questions
 
----
+- [ ] Which chart best answered its assigned question, and why?
+- [ ] Which chart was hardest to interpret?
+- [ ] What changed when a slicer was applied?
+- [ ] What did you check to make sure the chart was accurate?
+
+### Documentation Task
+
+Record the question, chart type, measure, period, and validation check for each chart.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Matched comparison questions to bar/column charts and time trends to line charts.
+- [ ] Explained how a PivotChart relates to its PivotTable.
+- [ ] Identified chart choices or labels that could mislead.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Created regional, product, and monthly PivotCharts.
+- [ ] Added clear titles and units.
+- [ ] Tested chart changes using slicers and verified values against PivotTables.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Documented the purpose and validation of each chart.
+
+## Reference Resources
+
+- [Microsoft Support: Create a PivotTable to analyze worksheet data](https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576)
+- [Microsoft Support: Excel help and learning](https://support.microsoft.com/en-us/excel)
+- Search Microsoft Excel Help for `Create a PivotChart`, `Choose the best chart type`, and `Change chart titles or data labels`.
 
 ## Next Steps
 
-Tomorrow (Day 5): Data Consolidation
+Tomorrow, bring the checked PivotTables, charts, and slicers together into one focused sales dashboard.
