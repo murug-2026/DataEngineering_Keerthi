@@ -1,121 +1,100 @@
-# Day 5 -- Data Architecture Patterns
+# Day 5 — Data Warehouses, Data Lakes, and Data Marts
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Data Architecture Patterns concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain the purpose of a data warehouse, data lake, and data mart.
+- Compare their users, data, structure, and governance needs.
+- Explain why an operational database may not meet every analytics need.
+- Design and label a basic retail data architecture using the right concepts.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up in the context of a growing retail business.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Analytical storage
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** Why might a business store analytical data separately from its operational systems?
+  - **Follow-up:** What would happen if reporting workloads compete with order processing?
+- **Question:** What is a data warehouse designed to support?
+  - **Follow-up:** Why are consistency and curated data useful for recurring reports?
+- **Question:** What is a data lake designed to hold?
+  - **Follow-up:** What risks appear if raw data is stored without clear ownership or description?
+- **Question:** What is a data mart?
+  - **Follow-up:** How might it serve a particular department or business topic?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Compare the options
 
----
+- **Question:** How do warehouse, lake, and mart differ in purpose and typical users?
+  - **Follow-up:** Which may store curated data, raw data, or a focused subset?
+- **Question:** Does a data lake automatically make data easy to analyze?
+  - **Follow-up:** What organization, quality, and access practices are still needed?
+- **Question:** Can an organization use more than one of these storage types?
+  - **Follow-up:** How could raw, curated, and department-specific data support different needs?
+
+### 3. Architecture and governance
+
+- **Question:** Where do ingestion and transformation fit between sources and analytical storage?
+  - **Follow-up:** What output would a reporting team consume?
+- **Question:** What metadata should accompany a dataset?
+  - **Follow-up:** How do a clear owner, refresh frequency, and field description help a consumer?
+- **Question:** What questions should be answered before selecting a storage approach?
+  - **Follow-up:** Which users, data types, refresh needs, governance requirements, and costs matter?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Design a basic retail analytics architecture
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Create a comparison matrix for warehouse, lake, and mart covering purpose, data structure, users, governance, and example use.
+2. Draw a retail architecture with order, customer, and product sources; an ETL/ELT processing layer; analytical storage; and a reporting consumer.
+3. Label which data is raw, prepared, or department-focused; do not assume that a lake, warehouse, and mart must all be present.
+4. Add a short note explaining why the chosen storage components fit the stated business need.
+5. Identify one data governance risk and one piece of metadata that would help address it.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A warehouse/lake/mart comparison matrix and a labelled retail architecture diagram.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Which storage type best fits the stated retail reporting need, and why?
+- [ ] What is the difference between a warehouse and a mart?
+- [ ] What risk exists when a lake has no ownership or discoverability?
+- [ ] Which new requirement might change your architecture?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Complete a one-page fundamentals note that summarizes the data journey, ETL/ELT, processing modes, and analytical storage concepts.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained the purposes of warehouses, lakes, and marts.
+- [ ] Compared their likely users, data, and governance needs.
+- [ ] Explained why analytical workloads may need separate storage.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Created a comparison matrix.
+- [ ] Drew a labelled retail analytics architecture.
+- [ ] Justified each selected component and identified a governance risk.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Completed the Week 9 fundamentals note.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Week 9 expanded reference](<../../../local/Week 9 - All.md>)
+- Review the warehouse, lake, and mart architecture examples supplied for Week 9.
+- Use a trusted introductory architecture reference to verify definitions and record its title in your notes.
 
 ## Next Steps
 
-Tomorrow (Day 10): Data Ingestion
+Week 10 introduces Power Query as a repeatable way to import and transform data in Excel.

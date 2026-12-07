@@ -1,121 +1,99 @@
-# Day 4 -- Batch vs Real-time
+# Day 4 — Batch and Real-Time Processing
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Batch vs Real-time concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain batch processing, real-time processing, and data latency.
+- Match a processing approach to the business need and acceptable delay.
+- Compare basic trade-offs in cost, complexity, timeliness, and operations.
+- Sketch an appropriate workflow for several business scenarios.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up for the scenario being discussed.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Processing modes and latency
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What is batch processing?
+  - **Follow-up:** Why might a daily payroll or weekly sales report be processed in a batch?
+- **Question:** What is real-time or streaming processing?
+  - **Follow-up:** What does “real time” mean to the user, and does it always mean zero delay?
+- **Question:** What is data latency?
+  - **Follow-up:** How much delay can the business tolerate before the data is no longer useful?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Business fit and trade-offs
 
----
+- **Question:** Which business decisions need immediate updates, and which can wait?
+  - **Follow-up:** What would be the consequence of a one-hour delay in each case?
+- **Question:** Why can real-time processing be more complex than batch?
+  - **Follow-up:** What additional monitoring or failure handling might be needed?
+- **Question:** Why is batch processing still widely used?
+  - **Follow-up:** How can predictable schedules make batch processing easier to operate?
+- **Question:** How do cost, volume, reliability, and latency influence the design?
+  - **Follow-up:** Which requirement would make you reject the simplest design?
+
+### 3. Designing for a stated requirement
+
+- **Question:** What information is needed before choosing a processing mode?
+  - **Follow-up:** Who needs the result, how often, and what is the maximum acceptable delay?
+- **Question:** Can a system use both batch and real-time processing?
+  - **Follow-up:** What separate business needs could justify each path?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Choose and diagram a processing mode
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Review four scenarios: daily payroll, weekly sales reporting, online order confirmation, and suspicious payment alerts.
+2. For each, record the user, decision, required freshness, acceptable delay, and consequence of late or incorrect data.
+3. Select batch or real-time processing and justify the choice using the stated requirement.
+4. Draw a simple data flow for each scenario, labelling source, processing cadence, output, and consumer.
+5. Identify one operational risk for each design and one check that would reveal a failure.
+6. Review whether any scenario has insufficient information; list clarifying questions rather than guessing.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A batch-versus-real-time comparison matrix and four small architecture sketches with justified choices.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Which scenario most clearly required fresh data, and why?
+- [ ] Which scenario was suitable for batch processing?
+- [ ] What costs or risks increase when latency requirements become stricter?
+- [ ] What extra requirement would change one of your choices?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Write a short recommendation for one scenario, stating the acceptable latency, processing mode, trade-off, and a failure check.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Defined batch, real-time, and latency.
+- [ ] Explained why real-time processing is not automatically better.
+- [ ] Identified the requirements needed to choose a processing mode.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Completed the scenario comparison matrix.
+- [ ] Drew and labelled four processing workflows.
+- [ ] Included a risk and failure check in each design.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Wrote a requirement-based recommendation.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Week 9 expanded reference](<../../../local/Week 9 - All.md>)
+- Review the batch and real-time scenarios in the Week 9 learning reference and document the expected data freshness for each.
+- For unfamiliar terminology, use a trusted provider's introductory documentation and record the source.
 
 ## Next Steps
 
-Tomorrow (Day 5): Data Architecture
+Tomorrow, compare warehouses, lakes, and marts and place them in a simple retail analytics architecture.

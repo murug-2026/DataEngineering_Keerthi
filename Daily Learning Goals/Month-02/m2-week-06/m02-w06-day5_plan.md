@@ -1,230 +1,113 @@
-# ?? Day 5 � Data Quality Governance
+# Day 5 — Business KPIs and Performance Measurement
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Understand data quality governance frameworks
-- Define organizational roles and responsibilities
-- Establish quality standards and policies
-- Create quality SLAs and accountability mechanisms
-- Implement governance processes
 
----
+By the end of the day, you should be able to:
 
-## ?? Conceptual Understanding (3 hours)
+- Explain the difference between a business objective, a measure, and a KPI.
+- Define a small set of sales KPIs with clear formulas, periods, and units.
+- Build a calculation sheet and a concise business performance report.
+- Separate what the numbers show from what you infer about them.
 
-### Core Concepts to Learn
+## Conceptual Understanding (2 hours)
 
-**What is Data Quality Governance?**
-- Organizational framework for managing data quality
-- Establishes roles, responsibilities, and accountability
-- Creates policies, standards, and enforcement mechanisms
-- Enables consistent quality across organization
-- Business impact: Ensures quality as organizational priority
+Answer each main question and follow-up in your own words. Refer to a KPI from your calculation sheet when explaining it.
 
-**Governance Framework Components**
-1. **People**: Roles and responsibilities
-2. **Process**: How work gets done
-3. **Policy**: Rules and standards
-4. **Tools**: Technology to measure and enforce
-5. **Culture**: Organizational commitment to quality
+### 1. From a business objective to a KPI
 
-**Key Governance Roles**
-- **Chief Data Officer (CDO)**: Strategic leadership for data quality
-- **Data Governance Council**: Cross-functional decision-making
-- **Data Steward**: Responsible for specific data domain
-- **Data Owner**: Executive sponsor, accountable for data value
-- **Quality Analyst**: Measures and tracks quality
-- **Data Custodian**: Technical management of data systems
+- **Question:** What is a KPI, and how is it different from any number in a report?
+  - **Follow-up:** Which business objective would the KPI help someone monitor?
+- **Question:** What information should accompany a KPI name?
+  - **Follow-up:** Can a reader identify its definition, formula, unit, period, and source?
+- **Question:** Why can two people calculate a KPI with the same name differently?
+  - **Follow-up:** How would a written definition prevent disagreement?
+- **Question:** When should an actual result be compared with a target?
+  - **Follow-up:** Who supplied the target, what period does it cover, and is it appropriate for this measure?
 
-**Quality Standards and Policies**
-- **Data quality standards**: What "good" looks like
-  - Accuracy standard: 98% accuracy minimum
-  - Completeness standard: 99% of required fields
-  - Consistency standard: 100% referential integrity
-  - Validity standard: 99% pass validation rules
-- **Classification policy**: Categorize data by sensitivity and importance
-- **Metadata standards**: Consistent documentation
-- **Access control policy**: Who can access/modify data
-- **Change management**: How updates are approved and tracked
+### 2. Choosing and calculating sales measures
 
-**Accountability and SLAs**
-- **Data SLAs**: Service level agreements for quality
-  - Example: "Customer master data shall be 99% accurate within 4 hours of transaction"
-- **Ownership**: Clear assignment of accountability
-- **Metrics**: Measurable quality targets
-- **Remediation**: How to handle violations
-- **Escalation**: Decision path for conflicts
+- **Question:** What does total sales tell you?
+  - **Follow-up:** Why might you also need order count or average sales per order?
+- **Question:** If the dataset has one row per order, how can average sales per order be calculated?
+  - **Follow-up:** Would the same formula be correct if each order appeared on several product rows?
+- **Question:** What is the difference between a KPI calculation and an interpretation?
+  - **Follow-up:** Which one can be directly verified from the workbook?
+- **Question:** How can a comparison with a prior month or region help a reader?
+  - **Follow-up:** What should you check before deciding that a difference is important?
 
-**Quality Improvement Program**
-- Continuous quality improvement process
-- Regular review of metrics and trends
-- Root cause analysis of issues
-- Improvement initiatives and projects
-- Measurement of improvement effectiveness
-- Recognition and incentives for improvements
+### 3. Excel report quality
 
-**Metadata Management**
-- Document data definitions clearly
-- Track data lineage (source to destination)
-- Record business rules and validation logic
-- Maintain change history
-- Enable impact analysis for changes
+- **Question:** Why should a KPI cell link to a checked calculation instead of being typed into the report?
+  - **Follow-up:** What happens to reliability when a formula result is manually retyped?
+- **Question:** How do number formats, labels, and units make a report easier to read?
+  - **Follow-up:** Why can a percentage displayed as a whole number or a currency without a unit confuse a reader?
+- **Question:** What is the difference between a calculation sheet, a business report, and an interactive dashboard?
+  - **Follow-up:** Which of these is the Week 6 deliverable, and which belongs to the later Excel dashboard work?
 
-**Data Quality Certification**
-- Process to verify data is ready for use
-- Certification criteria based on quality standards
-- Sign-off process before analytics/reporting
-- Recertification schedule
-- Exception handling for urgent needs
+## Hands-On Practice (2 hours)
 
-**Compliance and Regulation**
-- Data quality requirements for compliance (GDPR, HIPAA, SOX, etc.)
-- Audit trails and verification
-- Retention policies
-- Privacy and protection requirements
-- Incident reporting procedures
+### Exercise 1: Build the KPI calculation sheet
 
-**Business Scenarios**
-1. **Insurance Company**: Establish governance for customer master data. CDO owns strategy, business units own their data domain, data stewards implement policies, compliance team verifies regulatory adherence
-2. **Bank**: Create quality SLAs for account data (99.9% accuracy, 4-hour updates). Tie incentives to SLA achievement. Establish governance council to approve exceptions
-3. **Healthcare System**: Quality governance for patient data. High standards for critical fields (allergies, medications). Regular audits. Incident response plan
-4. **Retailer**: Govern product data across channels. Establish single source of truth, reconciliation processes, cross-channel validation. Govern by geography and channel
-5. **Manufacturing**: Control data quality for supply chain. Quality standards for parts data, supplier data, inventory. Cross-functional governance council
+1. Create a `KPI Calculation` sheet using results checked on Days 1–4.
+2. Include a small set of measures: total sales, order count (with the row-grain definition), average sales per order/record, and one regional or period comparison.
+3. For each KPI, document its business question, definition, formula or source, period, and unit.
+4. Link report cells to the calculations rather than retyping the results.
 
-**Governance Maturity Model**
-- **Level 1: Ad hoc**: No formal governance, reactive quality management
-- **Level 2: Defined**: Basic policies and standards, some monitoring
-- **Level 3: Managed**: Formal governance structure, consistent processes
-- **Level 4: Optimized**: Automated enforcement, continuous improvement
-- **Level 5: Visionary**: Predictive quality, business-driven data strategy
+### Exercise 2: Prepare the business performance report
 
-**Key Questions to Explore**
-1. Who should be accountable for data quality?
-2. What policies enforce quality without being too restrictive?
-3. How do you balance quality with speed and agility?
-4. What incentive structures drive quality behavior?
-5. How do you scale quality governance as organization grows?
+1. Create a concise `Business Performance Report` sheet with a title, reporting period, KPI values, and one small supporting comparison table.
+2. Apply clear labels and appropriate number formats.
+3. Write one or two observations that are directly supported by the workbook.
+4. Add a limitation if the dataset has a partial period, a practice target, or a particular row grain.
+5. Reconcile every report value with the KPI calculation sheet.
 
----
+Do not add PivotTables, PivotCharts, slicers, or an interactive dashboard; those are covered in Weeks 7–8.
 
-## ?? Hands-On Practice (2 hours)
+### Expected Output
 
-### Practice Exercises
+The week's two deliverables:
 
-**Exercise 1: Design Governance Structure**
-- Create governance framework for organization:
-  - Define roles (CDO, Data Owner, Steward, Analyst, Custodian)
-  - Assign responsibilities for each role
-  - Create RACI matrix (Responsible, Accountable, Consulted, Informed)
-  - Define decision-making paths and escalation
-- Example:
-  - CDO: Accountable for overall strategy
-  - Data Owner: Responsible for business domain
-  - Steward: Implements quality policies
-  - Analyst: Measures and reports
+- KPI calculation sheet.
+- Business performance report.
 
-**Exercise 2: Establish Quality Standards**
-- Define standards for your organization:
-  - Accuracy: X% of values correct
-  - Completeness: Y% of required fields populated
-  - Consistency: Z% referential integrity
-  - Validity: W% pass validation rules
-- Justify each standard with business rationale
-- Create tiered standards:
-  - Critical data: Highest standards
-  - Important data: High standards
-  - Reference data: Moderate standards
-  - Derived data: Lower standards
-
-**Exercise 3: Create Data Quality SLA**
-- Design SLA for specific data domain:
-  - Service description: What data, what quality dimensions covered
-  - Quality targets: Specific metrics and thresholds
-  - Measurement: How will quality be measured
-  - Reporting: Frequency and format
-  - Remediation: What happens if SLA violated
-  - Consequences: Accountability for violations
-- Example: "Customer master data shall be 99% accurate, 100% complete for critical fields, measured daily, reported to Business Owner weekly"
-
-**Exercise 4: Build Quality Governance Policy**
-- Create quality governance policy document:
-  - Purpose and scope
-  - Quality principles
-  - Roles and responsibilities
-  - Quality standards by data classification
-  - Change management process
-  - Quality review and certification process
-  - Compliance requirements
-  - Escalation path for conflicts
-  - Review and update schedule
-
----
-
-## ?? Reflection & Consolidation (1 hour)
+## Reflection & Consolidation (1 hour)
 
 ### Reflection Questions
 
-- [ ] How does governance make quality sustainable?
-- [ ] What organizational barriers to quality governance exist?
-- [ ] How do you balance flexibility with standardization?
-- [ ] What incentives drive quality behavior?
-- [ ] How does governance connect to business strategy?
+- [ ] Can another person reproduce each KPI from its definition?
+- [ ] Which measure was most useful for the business question, and why?
+- [ ] Which statement in your report is a verified fact, and which is an interpretation?
+- [ ] What limitation should a manager know before acting on the report?
 
 ### Documentation Task
-Write detailed explanation (400-500 words) covering:
-- Why data quality governance matters for organization
-- How to build governance structure that works
-- Connection between governance and actual quality improvement
-- Challenges in implementing governance and how to address them
 
----
+Write a short handover note that explains the KPI definitions, the reporting period, one finding, and one limitation. Be prepared to explain how you verified the figures.
 
-## ? Daily Checklist
+## Daily Checklist
 
 **Conceptual Understanding**
-- [ ] Understand governance framework components
-- [ ] Know key roles and responsibilities
-- [ ] Understand quality standards and policies
-- [ ] Know how to establish accountability
-- [ ] Understand SLA definition and management
-- [ ] Know governance maturity levels
+
+- [ ] Distinguished a business objective, a measure, and a KPI.
+- [ ] Defined each KPI's calculation, scope, period, and unit.
+- [ ] Distinguished verified results from interpretations.
 
 **Hands-On Practice**
-- [ ] Designed governance structure with clear roles
-- [ ] Created RACI matrix for key processes
-- [ ] Established quality standards with justification
-- [ ] Created detailed data quality SLA
-- [ ] Wrote comprehensive governance policy
-- [ ] Defined escalation and accountability
 
-**Documentation**
-- [ ] Documented governance structure clearly
-- [ ] Explained standards and justifications
-- [ ] Created actionable policy document
-- [ ] Connected to business strategy
+- [ ] Completed the KPI calculation sheet using checked results.
+- [ ] Created the business performance report with clear labels and number formats.
+- [ ] Reconciled report values to the calculation sheet.
 
----
+**Reflection and Documentation**
 
-## ?? Reference Resources
+- [ ] Answered the reflection questions.
+- [ ] Wrote a handover note with one finding and one limitation.
 
-- Governance framework templates and examples
-- Role definitions and responsibilities
-- Policy development best practices
-- SLA templates and examples
-- Governance maturity models
-- Case studies: Successful governance implementation
+## Reference Resources
 
----
+- [Microsoft Support: Excel functions by category](https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb)
+- [Microsoft Support: Using structured references with Excel tables](https://support.microsoft.com/en-us/office/using-structured-references-with-excel-tables-f5ed2452-2337-4f71-bed3-c8ae6d2b276e)
+- Excel Help: search for `Create and format tables`, `Apply number formats`, and the formulas used in your workbook.
 
-## ?? Weekly Review & Next Steps
+## Next Steps
 
-**Week 6 Summary**
-You've advanced from fundamental quality checking to sophisticated quality management:
-- Day 1: Profiling revealed data characteristics
-- Day 2: Business rules enforced organizational logic
-- Day 3: Exception handling created feedback loops
-- Day 4: Metrics enabled measurement and improvement
-- Day 5: Governance created organizational accountability
-
-**Next Week (Week 7)**: Transition to Power Query
-You'll learn a powerful ETL tool that enables advanced data transformation and quality checking at scale.
+Week 7 introduces PivotTables and PivotCharts. Bring the cleaned sales table and the Week 6 KPI questions forward; do not treat the Week 6 report as an interactive dashboard.

@@ -1,121 +1,111 @@
-# Day 1 -- Power Query Interface & Data Import
+# Day 1 — PivotTable Fundamentals
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Power Query Interface & Data Import concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain what a PivotTable is useful for and when it complements formulas.
+- Identify the Rows, Columns, Values, and Filters areas.
+- Prepare a source table that Excel can summarize reliably.
+- Build and verify basic regional, product, and customer summaries.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up in your own words. Use the Week 6 workbook as your example.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Why use a PivotTable?
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What analysis problem does a PivotTable solve?
+  - **Follow-up:** How is it different from manually writing a separate formula for each region or product?
+- **Question:** When might a formula-based summary still be preferable?
+  - **Follow-up:** Which approach would be easier to audit for a small, fixed KPI sheet? Which is easier to rearrange for exploration?
+- **Question:** What does “pivot” mean in the context of a report?
+  - **Follow-up:** How can moving a field change the question answered without changing the source records?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Source data requirements
 
----
+- **Question:** What makes a source table PivotTable-ready?
+  - **Follow-up:** Why should each column have one unique header and each row represent one record?
+- **Question:** Why can blank rows, blank headers, merged cells, or subtotals inside the source cause problems?
+  - **Follow-up:** Which issues should be fixed in the source before creating a PivotTable?
+- **Question:** Why should the source be formatted as an Excel Table?
+  - **Follow-up:** What should you do when new rows are added after a PivotTable has been created?
+
+### 3. PivotTable field areas
+
+- **Question:** What does each area do?
+  - **Rows:** Which categories should appear down the report?
+  - **Columns:** When would a second category across the report help?
+  - **Values:** Which numeric measure should Excel calculate?
+  - **Filters:** Which field should allow the whole report to be limited?
+  - **Follow-up:** How would you arrange these fields to answer “Which region had the most sales by product?”
+- **Question:** Is `Region` usually a dimension or a measure? Is `Sales` usually a dimension or a measure?
+  - **Follow-up:** What happens if a text field is placed in Values or a numeric field is placed in Rows?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise 1: Prepare the source
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Open the cleaned Week 6 workbook and confirm that the source is an Excel Table named `SalesData`.
+2. Check for one header row, unique non-blank headings, no merged cells, no blank separator rows, and one row per order.
+3. Keep the raw data unchanged; make a copy before making any necessary source corrections.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Exercise 2: Create and arrange PivotTables
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+1. Select a cell in `SalesData`, choose **Insert > PivotTable**, confirm the table/range, and place the PivotTable on a new worksheet named `Pivot Analysis`.
+2. Place `Region` in Rows and `Sales` in Values to show total sales by region.
+3. Create separate PivotTables for sales by product and sales by customer.
+4. Create an order-count summary by region using `Order ID` in Values. Confirm that Excel displays a count, not a sum.
+5. Move a field between Rows and Columns and describe how the report changes. Use the PivotTable Fields pane to add, remove, and rearrange fields.
 
----
+### Exercise 3: Verify
 
-## Reflection (1 hour)
+1. Compare the regional sales total with the Week 6 formula result.
+2. Confirm that the grand total agrees with the source table's sales total.
+3. Record the field placement and Value Field Settings used for each summary.
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+### Expected Output
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+A `Pivot Analysis` worksheet with basic regional, product, customer, and order-count summaries, plus a short comparison with Week 6.
 
----
+## Reflection & Consolidation (1 hour)
+
+### Reflection Questions
+
+- [ ] What question does each PivotTable answer?
+- [ ] Which field placement most changed the report, and why?
+- [ ] What source-data issue would prevent a reliable PivotTable?
+- [ ] How did the Week 6 formula result help you verify the PivotTable?
+
+### Documentation Task
+
+Write a short note describing one PivotTable's question, field layout, value calculation, and validation check.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained what a PivotTable does and one case where formulas may be better.
+- [ ] Explained Rows, Columns, Values, and Filters.
+- [ ] Listed the source-table requirements and why they matter.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Created PivotTables for regional, product, and customer sales.
+- [ ] Created a regional order-count summary.
+- [ ] Checked a PivotTable result against Week 6 or the source data.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Documented one report's field layout and verification.
+
+## Reference Resources
+
+- [Microsoft Support: Create a PivotTable to analyze worksheet data](https://support.microsoft.com/en-us/office/create-a-pivottable-to-analyze-worksheet-data-a9a84538-bfe9-40a9-a8e9-f99134456576)
+- [Microsoft Support: Excel help and learning](https://support.microsoft.com/en-us/excel)
+- Search Microsoft Excel Help for `Change the source data for a PivotTable` and `Refresh PivotTable data`.
 
 ## Next Steps
 
-Tomorrow (Day 2): Basic Transformations
+Tomorrow, adjust value calculations and group, sort, and filter PivotTable results to answer more specific questions.

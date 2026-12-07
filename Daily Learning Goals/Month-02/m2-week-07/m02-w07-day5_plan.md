@@ -1,121 +1,102 @@
-# Day 5 -- Data Consolidation & Combinations
+# Day 5 — Dashboard Design Principles
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Data Consolidation & Combinations concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Distinguish a dashboard from a detailed report.
+- Design a layout around a specific audience and decision.
+- Combine KPI summaries, PivotCharts, and slicers without overcrowding the page.
+- Test dashboard values, filters, labels, and refresh behavior.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up as if explaining the dashboard to its intended user.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Audience, purpose, and hierarchy
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** Who will use the dashboard, and what decision should it support?
+  - **Follow-up:** What does a sales manager need that an executive may not?
+- **Question:** What is the difference between a dashboard and a detailed report?
+  - **Follow-up:** Which details belong on the main dashboard, and which belong in supporting PivotTables?
+- **Question:** Which information deserves the most prominent position?
+  - **Follow-up:** Should a KPI appear before the detail that explains it?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Layout and visual choices
 
----
+- **Question:** How do alignment, consistent sizing, spacing, and restrained color help a reader?
+  - **Follow-up:** What problems occur when every chart or KPI uses a different style?
+- **Question:** How many visuals can a reader usefully interpret on one page?
+  - **Follow-up:** Which visual would you remove if the dashboard feels crowded?
+- **Question:** Which slicers are useful for the intended decision?
+  - **Follow-up:** How can slicers take up space or create confusing filter combinations?
+- **Question:** What does it mean for a dashboard to tell a story?
+  - **Follow-up:** Can a reader identify the overall result, the main breakdown, and the time trend quickly?
+
+### 3. Quality and usability
+
+- **Question:** How can you test whether the dashboard is understandable without your explanation?
+  - **Follow-up:** What should a first-time user be able to find quickly?
+- **Question:** What should a user know about the reporting period, units, data source, and refresh date?
+  - **Follow-up:** Where can you show this without distracting from the main message?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Assemble the interactive sales dashboard
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Create a `Dashboard` worksheet with a clear title, audience, and reporting period.
+2. Place a small KPI section at the top: total sales, order count, and average sales per order (assuming one row per order).
+3. Add a regional or product comparison PivotChart and a monthly trend PivotChart.
+4. Add the Region and Product slicers and connect them to the intended PivotTables and charts.
+5. Place supporting PivotTables on an adjacent worksheet or below the dashboard rather than crowding the main view.
+6. Use consistent labels, number formats, alignment, and a restrained color palette.
+7. Test a single slicer, combined slicers, clearing selections, and refreshing the PivotTables.
+8. Ask another learner to identify the period, highest-level result, and one supporting detail without coaching.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+An interactive Excel sales dashboard supported by checked PivotTables and PivotCharts, plus a brief note describing its audience and purpose.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Can the intended reader understand the key result quickly?
+- [ ] Which element supports the main decision most directly?
+- [ ] Did every slicer affect the intended visuals?
+- [ ] What did you remove or simplify to reduce clutter?
+- [ ] What limitation or refresh detail should a user know?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Write a short dashboard handover note naming the audience, decision supported, KPI definitions, slicer behavior, refresh steps, and one limitation.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Defined the dashboard audience and decision.
+- [ ] Distinguished dashboard-level information from supporting detail.
+- [ ] Applied hierarchy, consistency, and restraint in the layout.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Created a KPI section, comparison chart, time-trend chart, and slicers.
+- [ ] Connected slicers and tested individual and combined selections.
+- [ ] Checked values, labels, period, and refresh behavior.
+- [ ] Asked another learner to interpret the dashboard without coaching.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Prepared a handover note with refresh and limitation information.
+
+## Reference Resources
+
+- [Microsoft Support: Use slicers to filter data](https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d)
+- [Microsoft Support: Excel help and learning](https://support.microsoft.com/en-us/excel)
+- Search Microsoft Excel Help for `Create a PivotChart`, `Refresh PivotTable data`, and `Format a chart`.
 
 ## Next Steps
 
-Tomorrow (Day 8): Complex Transformations
+Week 8 uses the Excel skills from Weeks 1–7 in a requirements-led retail BI project. Bring this dashboard as a technical starting point, not as a substitute for gathering requirements.

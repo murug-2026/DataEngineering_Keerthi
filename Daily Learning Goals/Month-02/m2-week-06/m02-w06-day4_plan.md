@@ -1,198 +1,107 @@
-# ?? Day 4 — Quality Metrics & KPIs
+# Day 4 â€” Date-Based Monthly and Quarterly Analysis
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Define meaningful data quality metrics and KPIs
-- Calculate accuracy, completeness, and other quality scores
-- Track quality trends and improvements
-- Present quality metrics to stakeholders
-- Use metrics to drive quality improvements
 
----
+By the end of the day, you should be able to:
 
-## ?? Conceptual Understanding (3 hours)
+- Explain why time periods and their boundaries must be defined before comparing results.
+- Summarize sales by month and calendar quarter with `SUMIFS`.
+- Check whether Excel is treating the source values as dates.
+- Describe a period change accurately without implying an unsupported cause.
 
-### Core Concepts to Learn
+## Conceptual Understanding (2 hours)
 
-**What are Quality Metrics?**
-- Measurable indicators of data quality status
-- Bridge between technical issues and business impact
-- Enable objective assessment and comparison
-- Track trends and improvements over time
-- Drive accountability and prioritization
+Answer each main question and follow-up in your own words. Use a month or quarter from your workbook as an example.
 
-**Key Quality Metrics**
-1. **Accuracy Score**: % of records with correct values
-   - Formula: (Total records - Inaccurate records) / Total records × 100%
-   - Target: 95-99%
-2. **Completeness Score**: % of required fields populated
-   - Formula: (Fields with data / Total required fields) × 100%
-   - Target: 99%+
-3. **Consistency Score**: % of records aligned with business rules
-   - Formula: (Consistent records / Total records) × 100%
-   - Target: 98%+
-4. **Validity Score**: % of records passing validation rules
-   - Formula: (Valid records / Total records) × 100%
-   - Target: 99%+
-5. **Uniqueness Score**: % of records without duplicates
-   - Formula: (Unique records / Total records) × 100%
-   - Target: 100%
+### 1. Business questions about time
 
-**Composite Quality Scores**
-- Overall Quality Score: Average of all dimension scores
-- Weighted Quality Score: Different dimensions weighted by importance
-  - Example: Accuracy 40%, Completeness 30%, Consistency 20%, Validity 10%
-  - Score = (0.4 × Accuracy) + (0.3 × Completeness) + (0.2 × Consistency) + (0.1 × Validity)
+- **Question:** Why do businesses review sales by month or quarter instead of only using an all-time total?
+  - **Follow-up:** What changes or patterns might an all-time total hide?
+- **Question:** What months belong to a calendar quarter?
+  - **Follow-up:** Which quarter contains a date in February? Which contains a date in August?
+- **Question:** What must be true before comparing two months?
+  - **Follow-up:** Are both periods complete, measured the same way, and represented in the dataset?
+- **Question:** Does a higher total prove that a business decision caused sales to increase?
+  - **Follow-up:** What other factors or data would you need before explaining the reason?
 
-**Business KPIs from Quality Data**
-- **Data timeliness**: Time from capture to availability
-- **Exception rate**: % of records requiring manual intervention
-- **Rework rate**: % of records failing initial validation
-- **Data recovery cost**: Cost to fix data quality issues
-- **Compliance rate**: % of audit checks passed
-- **Customer impact**: Complaints/issues from data problems
+### 2. Excel dates and period boundaries
 
-**Quality Trend Analysis**
-- Track metrics over time (daily, weekly, monthly)
-- Identify improving vs. degrading dimensions
-- Correlate with process changes or events
-- Calculate improvement rate (velocity)
-- Project future state if trends continue
+- **Question:** How can you tell whether a cell contains a usable Excel date or text that only looks like a date?
+  - **Follow-up:** What can happen when a date criterion is applied to text values?
+- **Question:** Why use a period start and the next period's start as boundaries?
+  - **Follow-up:** Why should the next period's start be excluded from the current period?
+- **Question:** How does `SUMIFS` apply two date conditions to the same date range?
+  - **Follow-up:** What does `">="&A2` mean when A2 contains the period start?
+- **Question:** Why is a month-over-month percentage not meaningful when the previous period is zero or incomplete?
+  - **Follow-up:** What should you report instead?
 
-**Benchmarking and Targets**
-- **Industry benchmarks**: Typical quality scores by industry
-- **Best practice targets**: What excellent organizations achieve
-- **Organizational targets**: Based on strategy and capabilities
-- **Progressive targets**: Improve incrementally
-- **Realistic vs. aspirational**: Balance improvement with operational reality
+## Hands-On Practice (2 hours)
 
-**Quality Reporting**
-- **Executive dashboard**: High-level overall quality score
-- **Detailed reports**: Quality by dimension, data source, business area
-- **Trend charts**: Historical quality changes
-- **Exception lists**: Top issues needing resolution
-- **Root cause analysis**: Why metrics are at current level
+### Exercise 1: Build the monthly summary
 
-**Business Scenarios**
-1. **Retail**: Track accuracy of product pricing. Target 99.5%. Current 97.2%. Root cause: manual price updates. Solution: automate price feed. Expect 99.5% within 2 weeks
-2. **Healthcare**: Completeness of patient allergies. Target 100%. Current 85%. Issue: legacy data gaps. Action: recovery program targeting high-risk gaps first
-3. **Financial**: Consistency of account balances. Target 99.9%. Current 98.5%. Problem: integration lag between systems. Fix: reduce batch timing
-4. **HR**: Validity of employee records. Target 100%. Current 95%. Issue: incomplete hire data. Action: change process to collect upfront
-5. **Supply Chain**: Uniqueness of SKU data. Target 100%. Current 97%. Problem: duplicates from multiple imports. Solution: master data consolidation
+1. Confirm that the `Order Date` column contains dates and that the selected dataset covers multiple months. If not, use a prepared dataset that does.
+2. Create a `Time Analysis` sheet with one row per month.
+3. Enter each month start date and the following month's start date in separate columns.
+4. Calculate each month's sales with `SUMIFS`. If `A2` is the period start and `B2` is the next period start, use:
 
-**Communicating Metrics to Stakeholders**
-- Non-technical audiences: Use percentages and dashboards
-- Technical audiences: Include formulas and calculation details
-- Business leaders: Emphasize impact and ROI of improvements
-- Operations teams: Focus on trends and root causes
-- Executives: Highlight strategic implications
+   ```excel
+   =SUMIFS(SalesData[Sales],SalesData[Order Date],">="&A2,SalesData[Order Date],"<"&B2)
+   ```
 
-**Key Questions to Explore**
-1. What quality metrics matter most for your business?
-2. What's a good vs. bad quality score?
-3. How do you balance perfection with practicality?
-4. What causes quality scores to fluctuate?
-5. How do quality metrics drive business decisions?
+5. Check one month's total by filtering the source table to the same date range.
 
----
+### Exercise 2: Build a quarterly summary
 
-## ?? Hands-On Practice (2 hours)
+1. Add one row for each calendar quarter present in the dataset.
+2. Enter each quarter's first date and the first date of the following quarter.
+3. Reuse the same `SUMIFS` pattern with the quarter boundaries.
+4. If two complete adjacent periods are available, calculate the absolute change and, when the earlier value is greater than zero, the percentage change.
+5. Label the period and units clearly; add a note if the dataset contains partial periods.
 
-### Practice Exercises
+For percentage change, use `(current period - previous period) / previous period`, then format the result as a percentage. Do not calculate it when the previous-period value is zero.
 
-**Exercise 1: Calculate Quality Scores**
-- Given dataset with known issues (inaccurate, incomplete, inconsistent, invalid, duplicate records)
-- Calculate individual dimension scores:
-  - Count inaccurate records and calculate accuracy score
-  - Count incomplete records and calculate completeness score
-  - Count inconsistent records and calculate consistency score
-  - Count invalid records and calculate validity score
-  - Count duplicate records and calculate uniqueness score
-- Document calculation method and findings
+### Expected Output
 
-**Exercise 2: Create Weighted Quality Score**
-- Determine weights based on business importance:
-  - Accuracy: 40% (critical for financial decisions)
-  - Completeness: 30% (needed for customer service)
-  - Consistency: 20% (important for analytics)
-  - Validity: 10% (caught by validation)
-- Calculate: Score = (Accuracy × 0.4) + (Completeness × 0.3) + (Consistency × 0.2) + (Validity × 0.1)
-- Interpret what score means (e.g., 96.5% = "Good but needs attention")
+A monthly and quarterly summary with clear start dates, next-period boundaries, one verified total, and any comparison labelled with its coverage.
 
-**Exercise 3: Track Quality Trends**
-- Collect quality scores over time (simulate with daily data for 1 month)
-- Create trend chart showing scores over time
-- Calculate improvement rate: (Latest - Oldest) / Number of periods
-- Identify which dimensions are improving vs. degrading
-- Project forward: If trend continues, what will score be in 3 months?
-
-**Exercise 4: Create Quality Dashboard**
-- Design visual dashboard showing:
-  - Overall quality score (gauge or percentage)
-  - Quality by dimension (bar chart)
-  - Trend over time (line chart)
-  - Top issues (list with count)
-  - Status vs. target (bullet chart)
-- Include key statistics and insights
-- Make suitable for different audiences (executive summary)
-
----
-
-## ?? Reflection & Consolidation (1 hour)
+## Reflection & Consolidation (1 hour)
 
 ### Reflection Questions
 
-- [ ] Why is measuring quality more important than just fixing issues?
-- [ ] How do quality metrics align with business goals?
-- [ ] What's the relationship between quality metrics and data value?
-- [ ] How would you use metrics to convince management to invest in quality?
+- [ ] Why does the formula include the period start and exclude the next period's start?
+- [ ] How did you check that the dates were usable Excel dates?
+- [ ] Which periods are complete in your dataset?
+- [ ] What does a period change show, and what does it not explain?
 
 ### Documentation Task
-Write detailed explanation (400-500 words) covering:
-- How to select quality metrics that matter for your business
-- Connection between technical metrics and business outcomes
-- Dashboard design for different audiences
-- How metrics drive continuous improvement
 
----
+Document your period definitions, one checked formula, the comparison you made, and any limitation caused by partial or missing periods.
 
-## ? Daily Checklist
+## Daily Checklist
 
 **Conceptual Understanding**
-- [ ] Understand key quality metrics and how to calculate them
-- [ ] Know how to create weighted composite scores
-- [ ] Understand trend analysis and projections
-- [ ] Know benchmarking and target-setting principles
-- [ ] Understand quality reporting for different audiences
-- [ ] Know how metrics align with business strategy
+
+- [ ] Defined calendar months and quarters correctly.
+- [ ] Explained why complete periods should be compared.
+- [ ] Explained the inclusive start and exclusive next-period boundary.
 
 **Hands-On Practice**
-- [ ] Calculated all five quality dimension scores
-- [ ] Created weighted composite score
-- [ ] Tracked quality trends over time
-- [ ] Calculated improvement rates and projections
-- [ ] Created quality dashboard with visualizations
-- [ ] Communicated findings to different audiences
 
-**Documentation**
-- [ ] Documented calculation methods
-- [ ] Explained metric significance
-- [ ] Interpreted trends and patterns
-- [ ] Connected metrics to business decisions
+- [ ] Created monthly and quarterly sales totals with `SUMIFS`.
+- [ ] Checked at least one result against the source data.
+- [ ] Labelled incomplete periods and handled zero comparison bases.
 
----
+**Reflection and Documentation**
 
-## ?? Reference Resources
+- [ ] Recorded what the comparison shows and what it cannot explain.
+- [ ] Documented any limitation in the dataset.
 
-- Quality metric definitions and formulas
-- Benchmarking data by industry
-- Best practices for metric selection
-- Dashboard design principles
-- Trend analysis and forecasting
-- Case studies: Quality improvement through metrics
+## Reference Resources
 
----
+- [Microsoft Support: SUMIFS function](https://support.microsoft.com/en-us/office/sumifs-function-c9e748f5-7ea7-455d-9406-611cebce642b)
+- [Microsoft Support: Excel functions by category](https://support.microsoft.com/en-us/office/excel-functions-by-category-5f91f4e9-7b42-46d2-9bd1-63f26a86c0eb)
+- Excel Help: search for `Format a date the way you want` and `SUMIFS date range criteria`.
 
-## ?? Next Steps
+## Next Steps
 
-Tomorrow (Day 5) you'll learn **Data Quality Governance** — establishing organizational structures, policies, and accountability for maintaining data quality.
+Tomorrow, combine the checked summaries into a compact KPI calculation sheet and a clear business performance report.

@@ -1,121 +1,98 @@
-# Day 3 -- Data Movement & CDC
+# Day 3 — Duplicates, Nulls, and Replacements
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Data Movement & CDC concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Distinguish null, blank text, and a genuine zero or “Unknown” value.
+- Identify exact duplicate rows and repeated business keys.
+- Choose a safe response to missing or duplicate values based on requirements.
+- Use replacement and duplicate-removal operations and validate their effects.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Use a copy of the practice data that contains known quality issues.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Missing and placeholder values
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What does a null represent?
+  - **Follow-up:** Why is a null different from zero, an empty string, or the text “Unknown”?
+- **Question:** What are possible causes of missing values?
+  - **Follow-up:** How would you distinguish “not applicable” from “not provided”?
+- **Question:** When might replacing a null be misleading?
+  - **Follow-up:** What business knowledge would be needed before filling a missing price or date?
+- **Question:** What is the risk of replacing every blank with the same value?
+  - **Follow-up:** How can the replacement change a later average, total, or category count?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Duplicates and identity
 
----
+- **Question:** What is an exact duplicate row?
+  - **Follow-up:** How is it different from two rows that share an order ID but contain different line items?
+- **Question:** What key or combination of fields identifies a unique record?
+  - **Follow-up:** What could be lost if duplicates are removed using the wrong key?
+- **Question:** Why should duplicate removal be based on the data's grain and requirements?
+  - **Follow-up:** How can you check the records before and after the operation?
+
+### 3. Responsible cleaning
+
+- **Question:** How should a data cleaner decide whether to remove, retain, or replace a value?
+  - **Follow-up:** What rule, data owner, or report requirement should support the decision?
+- **Question:** Why preserve the source while experimenting?
+  - **Follow-up:** How can a documented step make a cleaning decision reviewable?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Clean known quality issues
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Record the original row count and identify the fields with missing, blank, placeholder, or repeated values.
+2. Inspect sample records for each issue; do not make a blanket change before determining what the values mean.
+3. In a copy of the query, replace a placeholder only where the exercise states a clear rule. Otherwise retain and document it.
+4. Check for exact duplicate rows and, separately, repeated identifiers. Remove records only when the intended unique key and business rule justify it.
+5. After each change, compare row counts and inspect the affected values.
+6. Note unresolved records and the question that should be asked of a data owner.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A cleaned query plus a decision log documenting each null, replacement, and duplicate decision and the before/after checks.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Which missing value could not be safely inferred?
+- [ ] Did a repeated identifier represent a duplicate or multiple valid records?
+- [ ] What did your before/after row counts reveal?
+- [ ] Which decision requires confirmation from a data owner?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Write a short quality note listing the issue, decision, rationale, validation, and any unresolved question.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Distinguished null, blank, zero, and placeholder text.
+- [ ] Distinguished exact duplicate rows from repeated identifiers.
+- [ ] Explained why cleaning rules require context.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Inspected the known data-quality issues before editing.
+- [ ] Applied only justified replacements or duplicate removals.
+- [ ] Checked before/after row counts and affected values.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Recorded decisions and unresolved questions.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Microsoft Learn: Power Query documentation](https://learn.microsoft.com/en-us/power-query/)
+- In the Power Query documentation, review the guidance for replacing values and removing rows; treat business rules as part of the exercise requirements.
 
 ## Next Steps
 
-Tomorrow (Day 4): Ingestion Monitoring
+Tomorrow, reshape text fields with split, merge-column, and extract operations while keeping query merging for Week 11.

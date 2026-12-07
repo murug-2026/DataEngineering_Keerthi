@@ -1,121 +1,101 @@
-# Day 3 -- ETL vs ELT Paradigms
+# Day 3 — ETL and ELT Concepts
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master ETL vs ELT Paradigms concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Define extraction, transformation, and loading.
+- Explain the order of steps in ETL and ELT.
+- Compare the approaches using a business and platform context.
+- Draw and explain a simple workflow without implementing a production system.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up using the retail example from Day 1.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. The stages
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What happens during extraction?
+  - **Follow-up:** What source details should be recorded so the extracted data can be traced?
+- **Question:** What is transformation?
+  - **Follow-up:** Which Week 5–8 Excel activities are examples of cleaning, standardizing, grouping, or reporting transformations?
+- **Question:** What does loading mean?
+  - **Follow-up:** What output would make prepared sales data useful to a report consumer?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. ETL compared with ELT
 
----
+- **Question:** In what order do ETL and ELT perform their named stages?
+  - **Follow-up:** Where does transformation happen in each approach?
+- **Question:** Why might a team transform data before loading it?
+  - **Follow-up:** What benefits could this provide to a consumer of the destination?
+- **Question:** Why might a team load raw data first and transform it later?
+  - **Follow-up:** What platform capability or workload might make that approach practical?
+- **Question:** Is ETL or ELT universally better?
+  - **Follow-up:** How do platform, data volume, governance, skills, and business needs affect the decision?
+
+### 3. Transformation risk and validation
+
+- **Question:** Why transform data at all?
+  - **Follow-up:** What risk is created by a wrong transformation?
+- **Question:** Where should validation happen?
+  - **Follow-up:** How could a team detect that row counts or totals changed unexpectedly?
+- **Question:** What should a workflow diagram communicate?
+  - **Follow-up:** How will a reader know where data comes from and where the result goes?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Draw ETL and ELT workflows
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Choose one scenario: weekly retail sales reporting.
+2. Draw an ETL workflow with source files, extraction, transformation, destination, and reporting.
+3. Draw an ELT workflow for the same scenario, showing where raw data is loaded and where it is transformed.
+4. Label the inputs, transformations, destinations, and consumers in both diagrams.
+5. Add one validation point and one possible failure to each diagram.
+6. Create a comparison table covering transformation location, advantages, trade-offs, and what assumptions your comparison depends on.
+7. Recommend an approach for the stated scenario and explain what additional facts could change the recommendation.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+Two labelled workflow diagrams and a short ETL/ELT comparison with a justified, conditional recommendation.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Which stage is responsible for making data suitable for its intended use?
+- [ ] What is the defining sequence difference between ETL and ELT?
+- [ ] What assumption most influenced your recommendation?
+- [ ] How would you detect an incorrect transformation?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Write a concise ETL/ELT comparison that explains one advantage, one trade-off, and one validation point for each workflow.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Defined Extract, Transform, and Load.
+- [ ] Explained where transformation occurs in ETL and ELT.
+- [ ] Described why there is no universal best approach.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Created and labelled both workflow diagrams.
+- [ ] Included a validation point and failure case in each.
+- [ ] Connected the recommendation to stated requirements.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Documented assumptions and trade-offs.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Week 9 expanded reference](<../../../local/Week 9 - All.md>)
+- Review the provided Week 9 architecture examples and note whether transformation occurs before or after loading.
 
 ## Next Steps
 
-Tomorrow (Day 4): Batch vs Real-time
+Tomorrow, decide when a business should process data in scheduled batches and when it needs near-real-time updates.

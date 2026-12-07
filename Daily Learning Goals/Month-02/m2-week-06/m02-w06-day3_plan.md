@@ -1,206 +1,119 @@
-# ?? Day 3 — Exception Handling & Error Logging
+# Day 3 â€” Ranking and Classification
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Design comprehensive exception handling strategies
-- Implement error logging and tracking systems
-- Categorize and prioritize data quality issues
-- Build escalation and remediation processes
-- Create actionable error reports
 
----
+By the end of the day, you should be able to:
 
-## ?? Conceptual Understanding (3 hours)
+- Explain why ranking is performed on a defined measure.
+- Aggregate repeated customer and product records before ranking them.
+- Use `RANK.EQ` or Excel sorting to identify top and low performers.
+- Interpret ties and describe the limits of a ranking.
 
-### Core Concepts to Learn
+## Conceptual Understanding (2 hours)
 
-**What is Exception Handling?**
-- Process for capturing, categorizing, and responding to validation failures
-- Goes beyond identifying problems to managing them
-- Creates feedback loop for continuous improvement
-- Enables root cause analysis and prevention
-- Business impact: Prevents data quality issues from cascading
+Answer each main question and follow-up in your own words. Use a customer or product total from the exercise as evidence.
 
-**Exception vs. Error**
-- **Exception**: Identified violation of rule or expectation (can be handled)
-- **Error**: System failure or unexpected condition (prevents processing)
-- **Anomaly**: Unusual but valid condition (requires investigation)
-- Understanding distinction is key to appropriate response
+### 1. What a ranking tells you
 
-**Error Logging Components**
-- **What failed**: Which rule, validation, or process
-- **Why it failed**: The actual vs. expected value
-- **When it occurred**: Timestamp for correlation
-- **Where it occurred**: Which record, table, field, system
-- **Who needs to know**: Routing for resolution
-- **How to fix it**: Context for remediation
+- **Question:** What does it mean to rank customers or products?
+  - **Follow-up:** What must you decide before ranking: the measure, the period, or both?
+- **Question:** Why can ranking by sales total give a different result from ranking by order count?
+  - **Follow-up:** Which measure answers the business question you were given?
+- **Question:** Does the top-ranked item necessarily perform well against a target?
+  - **Follow-up:** How could every item rank highly relative to its peers while still missing its target?
+- **Question:** Does rank explain why an item performed as it did?
+  - **Follow-up:** What extra information would be needed to make a causal claim?
 
-**Categorizing Exceptions**
-1. **By severity**:
-   - Critical: Prevents processing or causes data loss
-   - High: Significantly impacts analytics or business
-   - Medium: Causes minor issues, needs investigation
-   - Low: Informational, doesn't impact current use
-2. **By type**:
-   - Accuracy issues
-   - Completeness issues
-   - Consistency issues
-   - Validity issues
-   - Performance issues
-3. **By root cause**:
-   - Source system problem
-   - Integration issue
-   - Business rule violation
-   - Data entry error
-   - Timing/sequencing issue
+### 2. Aggregate before ranking
 
-**Exception Handling Strategies**
-- **Fail fast**: Stop processing immediately when issue detected
-- **Defer**: Log issue but continue, handle later
-- **Correct**: Apply automatic correction if safe
-- **Route**: Send to manual review/correction
-- **Alert**: Notify stakeholders in real-time
-- **Block**: Prevent downstream use of bad data
+- **Question:** Why is it incorrect to rank the raw order rows when the task is to rank customers?
+  - **Follow-up:** How many times might one customer appear in the transaction table?
+- **Question:** How can `SUMIF` create one total for each customer or product?
+  - **Follow-up:** What happens if the same customer is accidentally listed twice in the summary list?
+- **Question:** How is sorting a list different from calculating a rank number?
+  - **Follow-up:** Which approach makes the top five easiest to read, and which keeps the original list order?
 
-**Escalation Process**
-- Define escalation paths by severity
-- Routes: Data steward ? Data owner ? Business leader
-- Time-to-action SLAs: Critical 1 hour, High 4 hours, Medium 24 hours
-- Acknowledgment and status tracking
+### 3. Excel ranking behavior
 
-**Root Cause Analysis**
-- **5 Whys**: Ask why 5 times to find root cause
-- **Pareto Analysis**: Identify top issues causing 80% of problems
-- **Process analysis**: Where in workflow issues originate
-- **Prevention**: Address root causes, not just symptoms
+- **Question:** What does `RANK.EQ` return?
+  - **Follow-up:** What does the optional order argument mean for highest-to-lowest versus lowest-to-highest?
+- **Question:** What happens when two totals are equal?
+  - **Follow-up:** Why might the next rank number be skipped?
+- **Question:** How can a sorted totals list check a `RANK.EQ` result?
+  - **Follow-up:** What would you inspect if rank 1 does not match the largest total?
 
-**Business Scenarios**
-1. **Retail**: Customer phone number fails validation. Log: "Invalid format", escalate to customer service, route for manual correction, track trend of phone errors
-2. **Healthcare**: Patient allergy field blank. Critical! Log, alert clinical team immediately, ensure record reviewed before use
-3. **Financial**: Account balance calculation fails. Log error, stop processing that account, investigate formula, prevent downstream analytics
-4. **HR**: Salary increase exceeds 50% policy. Log exception, route to manager for review, require explanation before approval
-5. **Supply Chain**: Inventory count discrepancy >10%. Log, trigger physical count, investigate variance cause, adjust process if needed
+## Hands-On Practice (2 hours)
 
-**Error Tracking Dashboard**
-- Real-time view of exceptions by type, severity, source
-- Trend analysis: Are exceptions increasing or decreasing?
-- Age of exceptions: How long have they been outstanding?
-- Resolution rate: What percentage get resolved?
-- Impact assessment: How many records affected?
+### Exercise 1: Rank customer sales
 
-**Key Questions to Explore**
-1. What should happen when validation fails?
-2. How do you balance automation with manual review?
-3. How would you know if exception handling is working?
-4. What's the cost of not addressing an exception?
-5. How do you prevent the same error from happening again?
+1. Create a list of unique customers from the prepared customer list or the supplied workbook.
+2. Calculate total sales for each customer with `SUMIF`.
+3. Add a rank from highest sales to lowest with `RANK.EQ`. Use the same totals range for every formula.
+4. Sort a copy of the totals in descending order and compare the first five entries with the rank results.
 
----
+### Exercise 2: Rank product sales
 
-## ?? Hands-On Practice (2 hours)
+1. Repeat the process for products.
+2. Identify the top five and lowest-performing products for the selected period.
+3. Note any tied totals and confirm how Excel assigned the ranks.
+4. Write two observations that state what the data shows without guessing at the cause.
 
-### Practice Exercises
+Formula pattern for a customer total:
 
-**Exercise 1: Design Exception Handling**
-- Create exception handling plan for data quality rules
-- For each rule, define:
-  - What happens if violated
-  - Who needs to know
-  - Timeline for resolution
-  - What counts as "fixed"
-- Example:
-  - Rule: "Product price > 0"
-  - Violation handling: Log error, set to manual review, escalate after 24 hours
-  - Owner: Pricing team
-  - Resolution: Correct price and reprocess
+```excel
+=SUMIF(SalesData[Customer],A2,SalesData[Sales])
+```
 
-**Exercise 2: Implement Error Logging**
-- Create error log structure:
-  - Columns: Timestamp, Record ID, Rule violated, Actual value, Expected value, Severity, Status, Assigned to, Resolution date
-- Populate with example errors
-- Add formulas to track:
-  - Days outstanding: =TODAY() - DateLogged
-  - Resolution rate: =COUNTIF(Status, "Resolved") / COUNTA(RecordID)
-  - Critical age: =COUNTIFS(Severity, "Critical", Timestamp, "<"&TODAY()-1)
+Formula pattern for descending rank:
 
-**Exercise 3: Create Exception Report**
-- Analyze error log data
-- Generate statistics:
-  - Errors by type (accuracy, completeness, etc.)
-  - Errors by severity
-  - Top 10 most common errors
-  - Errors by data source
-  - Resolution time by severity
-- Create visualizations (pie chart by type, trend by date)
-- Identify patterns requiring investigation
+```excel
+=RANK.EQ(B2,$B$2:$B$10,0)
+```
 
-**Exercise 4: Define Escalation Process**
-- Create escalation matrix:
-  - Severity level ? Owner ? Escalation recipient ? Timeline
-- Define SLAs (Service Level Agreements):
-  - Critical: 1 hour acknowledgment, 4 hour resolution target
-  - High: 4 hour acknowledgment, 24 hour resolution target
-  - Medium: 24 hour acknowledgment, 1 week resolution target
-  - Low: 1 week acknowledgment, best effort
-- Create notification templates for each level
+Adjust the example range to match the totals list in your workbook.
 
----
+### Expected Output
 
-## ?? Reflection & Consolidation (1 hour)
+Customer and product summary tables showing total sales and rank, plus two evidence-based observations.
+
+## Reflection & Consolidation (1 hour)
 
 ### Reflection Questions
 
-- [ ] How does exception handling prevent future errors?
-- [ ] What's the difference between logging and escalation?
-- [ ] How would you prioritize which exceptions to fix first?
-- [ ] What metrics would show exception handling is effective?
+- [ ] Why did you aggregate customer/product sales before ranking?
+- [ ] What measure and period does each ranking represent?
+- [ ] How does `RANK.EQ` handle ties in your results?
+- [ ] What can a ranking show, and what can it not explain?
 
 ### Documentation Task
-Write detailed explanation (400-500 words) covering:
-- How exception handling connects to overall data quality strategy
-- Scenario with complex exception requiring investigation
-- How to design escalation process that works in practice
-- Metrics for measuring exception handling effectiveness
 
----
+Write a short note describing how you built one ranking, how you checked it, and one conclusion you can safely draw from it.
 
-## ? Daily Checklist
+## Daily Checklist
 
 **Conceptual Understanding**
-- [ ] Understand exception vs. error vs. anomaly
-- [ ] Know exception logging components
-- [ ] Understand categorization by severity and type
-- [ ] Know exception handling strategies
-- [ ] Understand escalation and SLA concepts
-- [ ] Know root cause analysis methods
+
+- [ ] Explained the measure and period required for a useful ranking.
+- [ ] Distinguished a ranking from a target-based classification.
+- [ ] Explained how ties affect `RANK.EQ`.
 
 **Hands-On Practice**
-- [ ] Designed exception handling plan for rules
-- [ ] Created error logging structure
-- [ ] Populated with realistic error examples
-- [ ] Generated exception reports with analysis
-- [ ] Defined escalation matrix with SLAs
-- [ ] Created notification templates
 
-**Documentation**
-- [ ] Documented handling plan clearly
-- [ ] Explained escalation process
-- [ ] Justified SLA timelines
-- [ ] Connected to business impact
+- [ ] Aggregated sales by customer before ranking.
+- [ ] Aggregated sales by product before ranking.
+- [ ] Cross-checked at least one ranking by sorting the totals.
 
----
+**Reflection and Documentation**
 
-## ?? Reference Resources
+- [ ] Recorded the scope and measure behind each ranking.
+- [ ] Wrote observations without claiming unsupported causes.
 
-- Exception handling patterns and best practices
-- Error logging standards and frameworks
-- Root cause analysis techniques (5 Whys, Fishbone, etc.)
-- SLA definition and management
-- Escalation process templates
-- Case studies: Exception handling improvements
+## Reference Resources
 
----
+- [Microsoft Support: RANK.EQ function](https://support.microsoft.com/en-us/office/rank-eq-function-284858ce-8ef6-450e-b662-26245be04a40)
+- [Microsoft Support: SUMIF function](https://support.microsoft.com/en-us/office/sumif-function-169b8c99-c05c-4483-a712-1697a653039b)
+- Excel Help: search for `Sort data in a range or table`.
 
-## ?? Next Steps
+## Next Steps
 
-Tomorrow (Day 4) you'll learn **Quality Metrics & KPIs** — measuring data quality, tracking improvements, and reporting to stakeholders.
+Tomorrow, keep the same sales measures but group them by calendar month and quarter.

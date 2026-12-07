@@ -1,121 +1,94 @@
-# Day 2 -- Connectors & Adapters
+# Day 2 — Data Types, Filters, and Column Operations
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Connectors & Adapters concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain why data types matter to sorting, filtering, and calculations.
+- Inspect and correct common text, whole number, decimal, date, and logical types.
+- Apply basic row filters and column operations.
+- Verify that transformations preserve the records needed for the task.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Use the imported practice query from Day 1.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Types and interpretation
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What does a data type tell Power Query about a column?
+  - **Follow-up:** Why might `00125` need to remain text rather than become the number `125`?
+- **Question:** How can a date stored as text affect analysis?
+  - **Follow-up:** What symptoms might appear when sorting or filtering it?
+- **Question:** What is the difference between whole number, decimal number, text, date, and true/false?
+  - **Follow-up:** Which type is appropriate for order quantity, sales amount, order date, and a yes/no flag?
+- **Question:** What can go wrong when a type is inferred incorrectly?
+  - **Follow-up:** How would you spot errors or unexpected nulls after a type change?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Filters and column operations
 
----
+- **Question:** What is the difference between filtering rows and removing a column?
+  - **Follow-up:** Which operation reduces records, and which removes a field from the result?
+- **Question:** When would you keep only selected columns?
+  - **Follow-up:** What should be confirmed before removing an apparently unused field?
+- **Question:** Why might a filter use a business rule rather than a convenient sample value?
+  - **Follow-up:** How would you document a filter such as excluding cancelled orders?
+- **Question:** What do rename, reorder, and remove columns change?
+  - **Follow-up:** How can consistent, descriptive names help downstream consumers?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Type and shape a dataset
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Review the field names and values before changing the query.
+2. Assign appropriate types to the date, quantity, amount, identifier, and category columns.
+3. Filter to a stated business period or status; record the reason and rule.
+4. Rename unclear columns and reorder them to make the output easier to inspect.
+5. Remove one field only if the exercise requirements show that it is not needed.
+6. Inspect errors, nulls, row counts, and representative values after each change.
+7. Compare a filtered count or total with the source where a valid comparison is possible.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A query with correctly typed, clearly named columns and a documented row filter.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] Which column's inferred type needed correction?
+- [ ] What evidence supported your filter rule?
+- [ ] Did any type conversion create errors or nulls?
+- [ ] Which removed or renamed field could affect a later user?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Create a transformation log with the column, operation, reason, and validation performed.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained how data types affect interpretation and operations.
+- [ ] Distinguished row filters from column operations.
+- [ ] Explained why a business reason is needed for a filter or removal.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Set and checked appropriate types.
+- [ ] Applied a justified filter and basic column operations.
+- [ ] Inspected errors, nulls, values, and row counts.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Recorded operations and validation in a transformation log.
+
+## Reference Resources
+
+- [Month 3 course outline](../../../course_plan.md)
+- [Microsoft Learn: Power Query documentation](https://learn.microsoft.com/en-us/power-query/)
+- In Microsoft's Power Query documentation, review the introductory material on data types, filtering rows, and managing columns.
 
 ## Next Steps
 
-Tomorrow (Day 3): Data Movement
+Tomorrow, work carefully with duplicates, nulls, blanks, and replacement values.

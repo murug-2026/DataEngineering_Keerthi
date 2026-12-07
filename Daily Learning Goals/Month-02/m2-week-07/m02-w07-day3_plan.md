@@ -1,121 +1,102 @@
-# Day 3 -- Column Operations & Text
+# Day 3 — Slicers and Calculated Fields
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Column Operations & Text concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Explain how slicers provide visible, interactive filtering.
+- Use more than one slicer and test how selections interact.
+- Connect a slicer to compatible PivotTables.
+- Create and validate a simple PivotTable calculated field.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up using the workbook you are building.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. Slicers as report controls
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What is a slicer, and how does it differ from a drop-down report filter?
+  - **Follow-up:** Which control makes the active selection more visible to a casual report reader?
+- **Question:** What happens when two slicers, such as Region and Product, are selected together?
+  - **Follow-up:** How can you tell whether the result reflects both selections?
+- **Question:** Why might one slicer not affect every PivotTable on a report?
+  - **Follow-up:** What does the Report Connections dialog let you check?
+- **Question:** When would too many slicers make a report harder to use?
+  - **Follow-up:** Which two or three choices are most useful for the user decision?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Calculated fields
 
----
+- **Question:** What is a PivotTable calculated field?
+  - **Follow-up:** How is it different from adding a formula column to the source table?
+- **Question:** Which business calculation can be expressed from fields already in the source?
+  - **Follow-up:** If the source contains `Sales` and `Cost`, how could `Profit` be defined?
+- **Question:** Why must a calculated field be checked against a simple independent calculation?
+  - **Follow-up:** What can go wrong if the source fields or business definition are unclear?
+- **Question:** Why should a percentage or ratio not be accepted just because Excel displays a result?
+  - **Follow-up:** Is the result an average of row-level percentages or the overall ratio of totals? Which one does the business question require?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise 1: Add slicers
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Select a PivotTable and choose **PivotTable Analyze > Insert Slicer** (or the equivalent command in your Excel version); add a slicer for `Region`.
+2. Add a second slicer for `Product` to a product or sales PivotTable.
+3. Select one region, one product, and then both; record how the totals change.
+4. Open **Report Connections** / **PivotTable Connections** for each slicer and connect it to the intended PivotTables. PivotTables generally need to share a compatible source/cache to be controlled by the same slicer.
+5. Clear the slicers and confirm that the grand totals return to the unfiltered values.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Exercise 2: Add a simple calculated field
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+1. Use a practice copy of the source containing numeric `Sales` and `Cost` fields. If the project data has no cost, use a clearly labelled practice-only dataset.
+2. Select the PivotTable and choose **PivotTable Analyze > Fields, Items, & Sets > Calculated Field** (command names can vary by Excel version).
+3. Add a calculated field named `Profit` with the formula `=Sales-Cost`, using the field names from your source.
+4. Summarize Profit by Sum and compare it with a total calculated from the source records.
+5. Do not add a margin-percentage field unless its definition and aggregation have been agreed and independently verified.
+6. Document which slicers control the report and how you checked the calculated field.
 
----
+### Expected Output
 
-## Reflection (1 hour)
+An interactive PivotTable report with at least two tested slicers and one verified `Profit` calculated field.
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+## Reflection & Consolidation (1 hour)
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Reflection Questions
 
----
+- [ ] What does each slicer let the user explore?
+- [ ] Did both slicers affect the intended PivotTables?
+- [ ] How did you verify the calculated field?
+- [ ] Why does a ratio need more care than a simple total?
+
+### Documentation Task
+
+Create a short user note explaining how to filter the report, clear selections, and interpret the Profit field.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Explained slicers and their interaction.
+- [ ] Explained why a slicer may not control every PivotTable.
+- [ ] Distinguished a calculated field from a source-table formula.
+- [ ] Recognized that ratios require a defined aggregation.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Added and tested Region and Product slicers.
+- [ ] Connected slicers to compatible PivotTables.
+- [ ] Created and independently checked a simple Profit field.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Documented how to use the slicers and interpret the calculation.
+
+## Reference Resources
+
+- [Microsoft Support: Use slicers to filter data](https://support.microsoft.com/en-us/office/use-slicers-to-filter-data-249f966b-a9d5-4b0f-b31a-12651785d29d)
+- [Microsoft Support: Excel help and learning](https://support.microsoft.com/en-us/excel)
+- Search Microsoft Excel Help for `Add a calculated field to a PivotTable` and `Connect a slicer to multiple PivotTables`.
 
 ## Next Steps
 
-Tomorrow (Day 4): Filtering & Sorting
+Tomorrow, use PivotCharts to choose and communicate a comparison or trend, then test how charts respond to filters.

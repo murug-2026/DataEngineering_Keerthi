@@ -1,121 +1,99 @@
-# Day 1 -- Complex Transformations & Pivot
+# Day 1 — Business Requirements and KPIs
 
 ## Learning Objectives
-By the end of this day, you should be able to:
-- Master Complex Transformations & Pivot concepts
-- Apply to business scenarios
-- Integrate previous learning
-- Build solutions progressively
-- Document understanding
 
----
+By the end of the day, you should be able to:
 
-## Conceptual Understanding (3 hours)
+- Describe the business problem and decisions the retail BI project should support.
+- Distinguish business requirements from implementation choices.
+- Identify users and the information each user needs.
+- Define a small set of KPIs with clear meaning, calculation, scope, and period.
 
-**What is **
-- Core definition and purpose
-- Strategic value and impact
-- Technical foundations
-- Integration with systems
-- When to apply
+## Conceptual Understanding (2 hours)
 
-**Key Principles**
-- Core concepts and understanding
-- Practical application
-- Best practices
-- Performance optimization
-- Common patterns
+Answer each main question and follow-up in your own words. Use the retail project scenario, not an imagined technical solution.
 
-**Business Value**
-- Organizational impact
-- Cost improvements
-- Risk mitigation
-- Competitive advantages
-- Better decisions
+### 1. BI project and business problem
 
-**Real-World Scenarios**
-1. Retail: Commercial environment
-2. Finance: Financial services
-3. Healthcare: Healthcare operations
-4. Enterprise: Large organizations
-5. Integration: Combined applications
+- **Question:** What is a business intelligence project expected to help an organization understand or decide?
+  - **Follow-up:** How is that different from being asked simply to “make a dashboard”?
+- **Question:** What is the primary business problem for this retail project?
+  - **Follow-up:** What evidence would show that the solution answers the problem?
+- **Question:** What is the difference between a business requirement and a technical requirement?
+  - **Follow-up:** Is “compare monthly sales by region” a business need or a chosen implementation? How could the requirement be expressed without prescribing Excel?
 
-**Key Questions**
-1. How does this build on prior weeks?
-2. What problems does this solve?
-3. How would you implement?
-4. What pitfalls to avoid?
-5. How does this scale?
+### 2. Stakeholders and requirements
 
----
+- **Question:** Who might use a retail sales report: an executive, regional manager, or sales manager?
+  - **Follow-up:** Which decision and level of detail would differ for each user?
+- **Question:** What questions should an analyst ask when a requirement is vague?
+  - **Follow-up:** How would you clarify terms such as “top product,” “growth,” or “good performance”?
+- **Question:** How can assumptions be distinguished from confirmed requirements?
+  - **Follow-up:** Where should assumptions and unresolved questions be recorded?
+
+### 3. KPIs and success criteria
+
+- **Question:** What is the difference between a KPI and a general metric?
+  - **Follow-up:** What decision or objective would make a sales measure worth monitoring?
+- **Question:** What must a KPI definition specify?
+  - **Follow-up:** How could two users calculate “average order value” differently if the denominator is unclear?
+- **Question:** How will the project be judged successful?
+  - **Follow-up:** Which criteria describe business usefulness, and which describe workbook correctness?
 
 ## Hands-On Practice (2 hours)
 
-**Exercise 1: Understand Concepts**
-- Study examples and materials
-- Identify key components
-- Document understanding
-- Explain in your own words
+### Exercise: Prepare a lightweight project brief
 
-**Exercise 2: Implement Solution**
-- Apply concepts to data
-- Follow best practices
-- Verify results
-- Document approach
+1. Use a simple retail scenario: a manager wants to understand sales performance across products, regions, and time.
+2. Write a one-paragraph business objective and list the decisions the solution should support.
+3. Create a stakeholder table with user, decision, required information, and level of detail.
+4. Create a requirements matrix with requirement, business reason, priority, and how it will be checked.
+5. Draft a KPI catalogue with a manageable set of measures, such as total sales, order count, average sales per order, top products, and regional sales.
+6. For each KPI, document definition, formula or source, unit, period, intended audience, and any target source.
+7. Mark every assumption or open question instead of treating it as confirmed fact.
 
-**Exercise 3: Solve Real Problem**
-- Address business scenario
-- Evaluate approaches
-- Justify choice
+### Expected Output
 
-**Exercise 4: Optimize**
-- Review for improvements
-- Add error handling
-- Consider performance
+A project brief, requirements matrix, and first version of the KPI catalogue.
 
----
+## Reflection & Consolidation (1 hour)
 
-## Reflection (1 hour)
+### Reflection Questions
 
-**Reflection Questions**
-- How does this connect to previous weeks?
-- What business value does this provide?
-- What were your key learnings?
-- How would you apply this?
+- [ ] What is the most important business question this project will answer?
+- [ ] Which requirement was initially ambiguous, and how did you clarify it?
+- [ ] Which KPI is most useful to the intended audience, and why?
+- [ ] What assumption still needs confirmation?
 
-**Documentation Task**
-Write 400-500 words covering:
-- Core concepts learned
-- Connection to previous weeks
-- Real business application
-- Implementation approach
+### Documentation Task
 
----
+Write a short project scope statement: objective, audience, in-scope questions, proposed KPIs, assumptions, and success criteria.
 
 ## Daily Checklist
 
-**Understanding**
-- Understand core concepts
-- Know when to apply
-- Recognize business value
-- Know best practices
-- Identify pitfalls
+**Conceptual Understanding**
 
-**Practice**
-- Completed exercises
-- Applied correctly
-- Verified solutions
-- Followed best practices
-- Optimized
+- [ ] Distinguished business needs from implementation choices.
+- [ ] Identified stakeholders and their decisions.
+- [ ] Defined a KPI with its formula, period, scope, and unit.
 
-**Documentation**
-- Explained clearly
-- Connected to prior learning
-- Documented work
-- Reflected on impact
+**Hands-On Practice**
 
----
+- [ ] Created a project objective and requirements matrix.
+- [ ] Drafted a KPI catalogue with traceable definitions.
+- [ ] Marked assumptions and unresolved questions.
+
+**Reflection and Documentation**
+
+- [ ] Answered the reflection questions.
+- [ ] Wrote a project scope statement and success criteria.
+
+## Reference Resources
+
+- [Week 6 — Business KPIs and Performance Measurement](../m2-week-06/m02-w06-day5_plan.md)
+- [Microsoft Support: Excel help and learning](https://support.microsoft.com/en-us/excel)
+- Project notes: distinguish an agreed business definition from an analyst's assumption.
 
 ## Next Steps
 
-Tomorrow (Day 2): Custom Functions
+Tomorrow, inspect the project data against the requirements and prepare a documented, analysis-ready Excel table.
