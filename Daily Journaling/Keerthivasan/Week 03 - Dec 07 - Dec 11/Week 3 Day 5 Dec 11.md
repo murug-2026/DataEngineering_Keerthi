@@ -340,7 +340,7 @@ Maximum age:
 =MAX(C2:C5001)
 
 | Metric | Result |
-|---|---:|
+|---|---|
 | Total records | 5000 |
 | Total columns | 6 |
 | Missing emails | 120 |
@@ -623,7 +623,3 @@ I would validate cleaned data using multiple checks.
 6. **Reference Validation:** Verify that foreign keys and identifiers match their respective master datasets.
 
 7. **Sample Verification:** Manually inspect a sample of records and compare the original and cleaned values.
-
-Finally, I would document all validation results and identify any remaining issues.
-
-**Important:** A dataset is not considered correct simply because Excel displays no errors. Validation must also check whether the information is logically and factually accurate.
