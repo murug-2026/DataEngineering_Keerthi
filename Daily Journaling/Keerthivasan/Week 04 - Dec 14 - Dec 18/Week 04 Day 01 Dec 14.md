@@ -427,8 +427,6 @@ Check blank IDs:
 
 Expected result: `0`.
 
----
-
 **12. Extra Spaces**
 
 Consider:
