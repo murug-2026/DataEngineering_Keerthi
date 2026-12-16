@@ -227,36 +227,6 @@ This works with descending order.
 
 It identifies the smallest value greater than or equal to 25,000.
 
-
-**MATCH**
-
-**Q1.** What does MATCH return?
-
-A. Actual value  
-B. Position of the matching value  
-C. Sum of matching values  
-D. Average of matching values
-
-**Q2.** What does the third argument `0` represent?
-
-**Q3.** If EMP005 is in the fifth position, what will this formula return?
-
-```excel
-=MATCH("EMP005",A2:A6,0)
-```
-
-**Q4.** Which MATCH type should you use when searching for an exact customer ID?
-
-**Q5.** What happens if MATCH cannot find the requested value?
-
-**Answers**
-
-1. B — Position of the matching value.
-2. Exact match.
-3. 5.
-4. 0.
-5. Excel returns `#N/A`.
-
 **Combining INDEX and MATCH**
 
 **6. Why Do We Combine INDEX and MATCH?**
